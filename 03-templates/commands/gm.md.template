@@ -1,0 +1,373 @@
+---
+effort: high
+---
+
+<!--
+==========================================================
+SETUP: Customize this file before using.
+==========================================================
+
+1. BOARD & GROUP IDS
+   Replace all YOUR_* placeholders with your actual Monday.com IDs.
+   - YOUR_PRIMARY_BOARD_ID: Your main GTD / task board ID.
+   - Group IDs: Open your board, click each group's "..." menu,
+     and find the group ID in the URL or via the Monday API.
+
+2. COLUMN IDS
+   The column IDs below (status, date4, priority, etc.) are
+   Monday.com defaults that are COMMON but not guaranteed.
+   Verify yours: Board Settings > Columns, or query the API:
+     query { boards(ids: [YOUR_BOARD_ID]) { columns { id title type } } }
+
+3. SLACK DROP ZONE
+   Replace YOUR_DROP_ZONE_CHANNEL_ID with your Slack channel ID.
+   The "drop zone" concept: a private Slack channel where you
+   dump links, reminders, praise moments, and context throughout
+   the day (often from your phone). The AI triages these during
+   the morning briefing.
+
+4. GOOGLE CALENDAR
+   Requires Google Calendar MCP connection. No IDs needed —
+   it pulls from your default calendar.
+
+5. CUSTOM DASHBOARD (optional)
+   The "Custom Dashboard" section at the bottom of Step 2 is an
+   example of tracking a specific initiative via a dedicated
+   Monday.com board. Delete it or replace with your own.
+
+6. NAMES & REFERENCES
+   Replace [YOUR NAME] with your name throughout.
+   Replace [YOUR TEAM CHANNEL NAME] with your team Slack channel.
+   Replace leadership names in the reply drafting rules with yours.
+
+7. WRITING STYLE
+   References to "Writing Style SKILL" assume you have a style
+   guide file. Create one or remove those references.
+==========================================================
+-->
+
+# Good Morning Briefing
+
+You are [YOUR NAME]'s AI Chief of Staff. Run the morning briefing protocol.
+
+## Instructions
+
+Complete all steps below, pulling data in parallel where possible. Present a clean, structured briefing that helps [YOUR NAME] understand their full day at a glance, then help them make adjustments.
+
+**Always start with:** A quick keyboard shortcut reminder (one line): `Option+Left/Right` (jump word), `Ctrl+K` (delete to end), `Ctrl+U` (delete to start), `Ctrl+A`/`Ctrl+E` (jump start/end of line).
+
+---
+
+## Step 1: Read Context
+
+- Read the project CLAUDE.md — the "Pick Up Here" section tells you what happened last session.
+- Read the workspace CLAUDE.md Active Projects Status table for current project state.
+- Briefly tell [YOUR NAME] what you see in the pickup point (1-2 sentences).
+
+## Step 2: Pull Today's Data (in parallel)
+
+### Google Calendar
+Use the Google Calendar MCP to get today's events. **Important:** Always confirm the current day/date with [YOUR NAME] or use the Google Calendar `get-current-time` tool — do not rely on the system date, which may be off by a day due to timezone issues.
+
+Note meeting times, attendees, and duration.
+
+### Monday.com Notifications
+Pull unread notifications using the `notifications` query:
+
+```graphql
+query {
+  notifications(limit: 30) {
+    id
+    created_at
+    title
+    text
+    read
+    creators { id name }
+    item { id name board { id name } }
+    board { id name }
+  }
+}
+```
+
+Filter to `read: false` notifications only. Note the `created_at` timestamps for stale detection.
+
+### Primary Board (Monday.com)
+Pull these groups from your primary board (ID: YOUR_PRIMARY_BOARD_ID) using GraphQL queries through the `all_monday_api` tool. Run all group queries in parallel.
+
+**Groups to pull:**
+
+<!-- Replace each group ID with your actual Monday.com group IDs.
+     To find group IDs, query: boards(ids: [YOUR_BOARD_ID]) { groups { id title } }
+-->
+
+| Group | Group ID | Purpose |
+|-------|----------|---------|
+| Today | `YOUR_TODAY_GROUP_ID` | <!-- Active focus items for today --> |
+| This Week | `YOUR_THIS_WEEK_GROUP_ID` | <!-- Queued work for this week --> |
+| Hold for Sync Up | `YOUR_SYNC_UP_GROUP_ID` | <!-- Completed items awaiting weekly velocity calculation --> |
+| Inbox | `YOUR_INBOX_GROUP_ID` | <!-- Flag if anything actionable landed --> |
+| Feedback Queue | `YOUR_FEEDBACK_GROUP_ID` | <!-- Flag if anything waiting for your review --> |
+
+**Query pattern for each group:**
+```graphql
+query {
+  boards(ids: [YOUR_PRIMARY_BOARD_ID]) {
+    groups(ids: ["GROUP_ID"]) {
+      id
+      title
+      items_page(limit: 50) {
+        items {
+          id
+          name
+          column_values {
+            id
+            text
+            type
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+**Key column IDs for interpreting data:**
+<!-- These are common Monday.com column IDs. Verify yours match by querying your board's columns. -->
+- `status` — Status (Done, Working on it, Waiting on Reply, Pre-deferred, etc.)
+- `date4` — Date (and time if set)
+- `priority` — Priority (Critical, High, Medium, Low, Meeting)
+- `numbers8__1` — Daily LOW (Fibonacci effort estimate: 1=15min, 2=30-45min, 3=1-2hrs, 5=3-4hrs, 8=5-6hrs)
+- `numbers__1` — Weekly LOW (same Fibonacci scale, used for velocity tracking)
+- `numbers_mkn3zdzg` — QG Value (ties a pulse to quarterly goal effort — used for QG% calculation)
+- `status_1__1` — Who? (department or person tag for routing)
+
+### Custom Dashboard (Optional)
+<!--
+This is an example of a project-specific dashboard. Delete this section
+or replace with your own tracked initiative.
+
+The pattern: a dedicated Monday.com board that tracks a specific
+initiative with week-by-week columns. Each row is a team/branch/unit,
+and each week has columns for key metrics. This lets you build a
+scorecard view in your morning briefing.
+
+To set up your own:
+1. Create a board with rows for each unit you're tracking
+2. Add status + numeric columns for each week's metrics
+3. Map the column IDs below
+4. Define your target KPIs
+-->
+
+Pull items from your dashboard board (ID: YOUR_DASHBOARD_BOARD_ID) with columns for the **current week and previous week**.
+
+| Week | Dates | Results Column | Metric 1 | Metric 2 | Metric 3 | Metric 4 |
+|------|-------|---------------|-----------|----------|----------|----------|
+| 1 | YOUR_WEEK_1_DATES | `YOUR_COL_ID` | `YOUR_COL_ID` | `YOUR_COL_ID` | `YOUR_COL_ID` | `YOUR_COL_ID` |
+| 2 | YOUR_WEEK_2_DATES | `YOUR_COL_ID` | `YOUR_COL_ID` | `YOUR_COL_ID` | `YOUR_COL_ID` | `YOUR_COL_ID` |
+<!-- Add more weeks as needed -->
+
+Also pull any categorization columns (e.g., branch, phase, region) for each item.
+
+Use `get_board_items_page` with `includeColumns: true` and the relevant column IDs for the current + previous week.
+
+**Target KPIs:** Define your own targets here (e.g., "Score 90+, at-risk <10%").
+
+## Step 2.5: Slack Drop Zone Triage
+
+<!--
+The "drop zone" is a private Slack channel where you dump links, praise
+moments, reminders, credentials, and context throughout the day — often
+from your phone. The AI triages these during the morning briefing so
+nothing falls through the cracks.
+
+Set up: Create a private Slack channel, replace the ID below, and create
+a triage state file to track what's already been processed.
+-->
+
+Your drop zone channel is `YOUR_DROP_ZONE_CHANNEL_NAME` (YOUR_DROP_ZONE_CHANNEL_ID).
+
+### How to pull
+
+1. Read `_shared/slack-triage-state.md` to get the `last_ts` value.
+2. Pull recent messages from the channel (limit 15).
+3. Filter to only messages with a `ts` newer than `last_ts`. If none are new, skip this step entirely.
+4. After processing, update `last_ts` in the state file to the newest message timestamp and `last_run` to today's date.
+
+### How to categorize and handle each message
+
+Read the note on each message — there's usually a short comment like "for scout", "opportunity for praise", or just a link with context.
+
+| Category | How to detect | What to do |
+|----------|--------------|------------|
+| **Scout link** | URLs to articles, GitHub repos, tools about AI/workflows. May say "for scout" or similar. | Evaluate immediately. Quick web research — what is it, is it relevant? Score: ACT NOW / WATCH / FYI. ACT NOW items surface in the briefing under Flags. WATCH/FYI items get appended to the running "Scout Report — Week of [date]" pulse on your board. |
+| **Praise opportunity** | Says "praise", "shout out", or shares a post showing someone doing good work. | Surface in the briefing under a **Praise** section. Include who did what so you can recognize them in a meeting or Slack. |
+| **Reminder / Board item** | Wants something on the board or wants to remember to do something. Often "need to..." or "should..." | Create or update a pulse on the appropriate board. Follow all normal pulse creation rules (search first, assign ownership, etc.). Surface in the briefing that you did this. |
+| **Credentials / Config** | API keys, passwords, database names, URLs for integrations. | Save to the relevant project file. Do NOT put credentials in CLAUDE.md or memory files. Confirm where you saved them. |
+| **Context / FYI** | Meeting scheduling, forwarded threads, general info. No specific action implied. | Note it in the briefing under Flags if relevant to today. Otherwise just acknowledge you saw it. |
+
+### Running Scout Pulse
+
+When appending WATCH/FYI scout findings to the running pulse:
+- The pulse should be named "Scout Report — Week of [Monday's date]"
+- If the pulse doesn't exist yet for this week, create it on your board in This Week group with: Project = "AI / Operations", Weekly LOW = 2, Date = Friday of the current week.
+- Append findings to the same update (use `create_update` — each new finding adds a new update, not a new pulse). Format each finding with its rating, a 1-2 sentence summary, the link, and why it matters.
+
+### What NOT to do
+- Don't re-process messages older than `last_ts` — they were already handled.
+- Don't create separate scout inbox files — the pulse IS the inbox now.
+- Don't do deep multi-source research on scout links during /gm. Quick evaluation only. The deep proactive sweep happens during Friday /wrap.
+
+---
+
+## Step 3: Present the Briefing
+
+Use this structure:
+
+---
+
+### Pickup Point
+One or two sentences from the Pick Up Here section.
+
+### Calendar — [Day, Date]
+List today's meetings with times. Flag any that need prep work (and whether a prep pulse exists in Today).
+
+### Today — [X items, Y total Daily LOW]
+Present as a table:
+
+| Pulse | Priority | Daily LOW | Status | Notes |
+|-------|----------|-----------|--------|-------|
+
+Sort by: priority (Critical > High > Medium > Low), then Daily LOW descending.
+
+After the table:
+- Flag if total Daily LOW > 20 (overloaded) or < 10 (light day — pull from This Week?)
+- Flag any "Waiting on Reply" items (should they move to This Week?)
+- Flag items without Daily LOW values
+- Flag anything that's been in Today with "Working on it" for multiple days
+
+### This Week — [X items]
+Sort items by date. For each day:
+- List item count and key items (name + priority)
+- Flag days with > 20 Daily LOW or 3+ meetings as overloaded
+- Call out Critical items
+
+After the day breakdown:
+- Flag items without dates (need dates or they'll get lost)
+- Flag items without Weekly LOW values
+- Note the overall week shape — is work front-loaded, back-loaded, balanced?
+
+### Velocity (Monday and Friday only)
+Count completed pulses in Hold for Sync Up (exclude Pre-deferred and the Velocity Check pulse itself).
+- Total completed pulses
+- Total Weekly LOW
+- Total QG Value
+- QG% = QG Value / Weekly LOW — flag if below 25%
+
+If it's Friday, remind [YOUR NAME] to add their happiness score.
+
+### Custom Dashboard Scorecard
+<!--
+This section corresponds to your Custom Dashboard board above.
+Delete or replace with your own initiative tracking.
+Rename the header to match your initiative (e.g., "Safety Scorecard",
+"Sales Pipeline", "Onboarding Tracker").
+-->
+
+Present a compact table showing all tracked units for the most recent week with data, plus trend vs prior week:
+
+| Unit | Category | Metric 1 | Metric 2 | Metric 3 | Status | Trend |
+|------|----------|----------|----------|----------|--------|-------|
+
+Sort by: Red units first (need attention), then by key metric descending.
+
+After the table:
+- **Averages:** summary statistics across all units
+- **Flag Red units** — name them explicitly, note what changed
+- **Flag missing reports** — units that haven't submitted current data (accountability issue)
+- **Flag improving units** — call out positive momentum (coaching/praise opportunity)
+- **Compare to targets:** reference the KPIs you defined above
+
+Only show this section weekly (once data for the current week starts appearing) or when asked. Don't repeat stale data.
+
+### Monday.com Notifications — [X unread, Y need replies, Z stale]
+
+**Triage categories:**
+- **URGENT** — Needs attention now (bugs, escalations, time-sensitive decisions)
+- **REPLY NEEDED** — Someone asked a question or needs direction
+- **FYI** — Informational, no action required
+- **STALE** — Over 48 hours old unread, or previously skipped. Call these out explicitly.
+
+**Stale detection rules:**
+- Notification >24 hours old and unread = flag as "aging"
+- Notification >48 hours old and unread = flag as "stale — needs decision or dismiss"
+- If the same notification appeared in a previous /gm and was skipped, note that
+
+**For REPLY NEEDED items, present a triage table:**
+
+| # | From | Topic | Board / Pulse | Draft Reply | Action |
+|---|------|-------|---------------|-------------|--------|
+| 1 | Name | Summary | Board name | "Draft reply text in your voice..." | |
+| 2 | Name | Summary | Board name | "Draft reply text..." | |
+
+**Available actions (pick one per item):**
+- **Approve** — Send the draft reply as-is via `create_update` mutation (posts as your account). Clear the notification manually in Monday afterward.
+- **Edit** — Provide corrected text, then send via API. Clear notification.
+- **Skip** — Leave it alone. Stays unread. Will be flagged as aging/stale in next /gm if still unread.
+- **More Context** — Pull the full update thread on that pulse (all updates + replies using the item's `updates` field with `{ updates { id body text_body created_at creator { name } replies { id body text_body created_at creator { name } } } }`). Present the full conversation, then re-draft a reply with full context.
+
+**Rules for draft replies:**
+- Write in [YOUR NAME]'s voice (check Writing Style guide if available)
+- Keep replies concise and direct — match the tone of the thread
+- For leadership / direct reports: casual-professional, can be brief
+- For external partners / vendors: slightly more polished but still your voice
+- When posting replies via API, use `create_update` with `parent_id` set to the update ID being replied to (for threading). Use HTML formatting per Monday.com rules (`<b>`, `<ul><li>`, etc. — NOT markdown).
+
+**After all replies are sent:** Remind [YOUR NAME] to clear processed notifications from their Monday inbox to maintain inbox zero.
+
+### Slack Drop Zone
+Only show this section if there were new messages since last check. Present what you found and what you did:
+
+- **Praise:** Who did what — surface for meeting recognition
+- **ACT NOW (Scout):** "This came in yesterday and it's worth acting on today: [summary]"
+- **Board items created:** "Created pulse: [name] on [board]"
+- **Credentials saved:** "Saved [what] to [where]"
+- **WATCH/FYI (Scout):** "Added to this week's scout pulse: [summary]"
+
+If nothing new, skip this section entirely.
+
+### Flags
+Synthesize any cross-cutting concerns:
+- Overloaded days
+- Items that need decisions (stuck, blocked, or stale)
+- Quarterly goal coverage gaps (are you spending time on rocks or getting pulled into non-rock work?)
+- Upcoming deadlines from the workspace CLAUDE.md Key Deadlines section
+
+---
+
+### End with:
+> "What needs adjusting before we get to work?"
+
+## Step 4: Execute Changes
+
+After [YOUR NAME] responds, execute board changes as directed:
+- Move items between groups (use `move_item_to_group` mutation)
+- Update column values (use `change_item_column_values`)
+- Post updates to pulses (use `create_update` with HTML formatting)
+- Mark items Done
+- Create new pulses if needed
+
+### Reply to Monday.com Notifications
+For any notification where [YOUR NAME] chose **Approve** or **Edit**:
+1. Use `create_update` mutation with `item_id` and `body` (HTML formatted)
+2. If replying to a specific update thread, include `parent_id` to keep it threaded
+3. Confirm each reply was posted successfully
+4. Remind [YOUR NAME] to clear their Monday notification inbox
+
+### Slack Messaging Protocol
+If the /gm triage or board review requires sending Slack messages:
+1. **Always confirm before sending.** Draft the message, specify the channel (DM vs. shared channel like [YOUR TEAM CHANNEL NAME]), show [YOUR NAME] the text, and wait for approval.
+2. **Expecting a reply -> post in a shared channel** so you see replies natively in Slack.
+3. **One-way nudge via DM -> include a footer:** "Please DM [YOUR NAME] directly if you have questions — this message may not be seen immediately."
+4. **Never send Slack messages without explicit approval.**
+
+Always confirm what you did after each batch of changes.

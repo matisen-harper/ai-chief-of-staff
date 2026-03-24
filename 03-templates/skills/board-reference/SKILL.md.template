@@ -1,0 +1,43 @@
+---
+name: board-reference
+description: Board group IDs, column ID mappings, and status label IDs. Load before creating or moving any pulse.
+---
+
+# Board Reference
+
+<!-- Your /gm and /wrap commands need these IDs to route items correctly.
+     To find your IDs: open your Monday.com board, right-click a group header,
+     inspect element, or use the Monday API explorer. -->
+
+## [Your Primary Board] (Board ID: YOUR_BOARD_ID)
+
+### Groups
+| Group | ID | Purpose |
+|-------|----|---------|
+| Today | `your_today_group_id` | Active focus items for today |
+| This Week | `your_this_week_group_id` | Queued work for this week |
+| Hold for Sync Up | `your_sync_group_id` | Completed items awaiting velocity count |
+| Inbox | `your_inbox_group_id` | New items that need triaging |
+| Done [Year] | `your_done_group_id` | Archived completed items |
+
+### Key Columns
+| Field | Column ID | Type | Notes |
+|-------|-----------|------|-------|
+| Status | `status` | Status | Done, Working on it, Waiting, etc. |
+| Date | `date4` | Date | When the work happens |
+| Priority | `priority` | Status | Critical, High, Medium, Low |
+| Daily LOW | `your_dlow_col` | Number | Fibonacci effort estimate for the day |
+| Weekly LOW | `your_wlow_col` | Number | Total weekly effort |
+| Project | `your_project_col` | Text | Which project/initiative this belongs to |
+| Owner | `people` | People | Who's responsible |
+
+### Status Labels
+| Label | Index | Meaning |
+|-------|-------|---------|
+| Working on it | 0 | In progress |
+| Done | 1 | Completed |
+| Waiting on Reply | 2 | Blocked on someone else |
+| Deferred | 12 | Pushed to later |
+
+## [Secondary Board] (Board ID: YOUR_SECONDARY_BOARD_ID)
+<!-- Add additional boards as needed — shared team boards, delegation boards, etc. -->

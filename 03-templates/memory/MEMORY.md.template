@@ -1,0 +1,21 @@
+# Memory Index
+
+<!-- This file is an index of your AI's long-term memory files.
+     Memory files capture behavioral corrections, project context,
+     and reference information that persists across conversations.
+
+     Keep this index concise — it's loaded into every conversation.
+     Each entry should be a link to a memory file with a brief description. -->
+
+## Feedback (How I Should Work)
+<!-- Corrections and confirmations about your AI's behavior.
+     These are the most important memories — they prevent repeated mistakes. -->
+
+## User Context
+<!-- Information about you that helps your AI be more effective. -->
+
+## Active Projects
+<!-- Long-running project context that doesn't fit in CLAUDE.md. -->
+
+## References
+<!-- Pointers to external resources, documentation, key data. -->

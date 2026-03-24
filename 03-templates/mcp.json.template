@@ -1,0 +1,62 @@
+{
+  "_comment": "MCP Server Configuration — place this file as .mcp.json in your workspace root",
+  "_setup_guide": "See 04-guides/mcp-setup.md for step-by-step instructions for each server",
+
+  "mcpServers": {
+
+    "monday": {
+      "_comment": "Monday.com — your task management backbone. Easiest to set up (just needs a token).",
+      "_setup": "1. Go to monday.com > Profile Picture > Developers > My Access Tokens. 2. Copy your API token. 3. Add to ~/.zshrc: export MONDAY_TOKEN='your-token-here'. 4. Restart terminal.",
+      "type": "http",
+      "url": "https://mcp.monday.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MONDAY_TOKEN}"
+      }
+    },
+
+    "google-calendar": {
+      "_comment": "Google Calendar — enables meeting awareness in /gm and /wrap.",
+      "_setup": "1. Create a Google Cloud project (or reuse one). 2. Enable the Google Calendar API. 3. Create OAuth 2.0 credentials (Desktop app type). 4. Download the JSON file. 5. Save it to the path below. 6. On first run, a browser window opens for auth.",
+      "command": "npx",
+      "args": ["-y", "@cocal/google-calendar-mcp"],
+      "env": {
+        "GOOGLE_OAUTH_CREDENTIALS": "/YOUR/HOME/.google-calendar-mcp/gcp-oauth.keys.json"
+      }
+    },
+
+    "slack": {
+      "_comment": "Slack — enables notification triage, drop zone monitoring, and messaging.",
+      "_setup": "1. Go to api.slack.com/apps and create a new app. 2. Add bot scopes: channels:history, channels:read, chat:write, im:history, im:read, im:write, reactions:read, users:read, files:read. 3. Install to your workspace. 4. Copy the Bot User OAuth Token. 5. Add to ~/.zshrc: export SLACK_BOT_TOKEN='xoxb-your-token'. 6. Find your Team ID in the workspace URL or admin panel.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-slack"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+        "SLACK_TEAM_ID": "YOUR_TEAM_ID"
+      }
+    },
+
+    "gmail": {
+      "_comment": "Gmail — enables email triage. Uses OAuth auto-auth flow.",
+      "_setup": "1. Same Google Cloud project as Calendar. 2. Enable the Gmail API. 3. OAuth credentials may be shared with Calendar or created separately. 4. On first run, browser opens for auth. 5. Grant read/send permissions.",
+      "command": "npx",
+      "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"]
+    },
+
+    "google-drive": {
+      "_comment": "Google Drive — enables document access, sharing, and upload.",
+      "_setup": "1. Same Google Cloud project. 2. Enable the Google Drive API. 3. Create or reuse OAuth credentials. 4. Download and save the keys file. 5. First run opens browser for auth.",
+      "command": "npx",
+      "args": ["-y", "@piotr-agier/google-drive-mcp"],
+      "env": {
+        "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "/YOUR/HOME/.config/google-drive-mcp/gcp-oauth.keys.json"
+      }
+    },
+
+    "playwright": {
+      "_comment": "Playwright — browser automation for web research and scraping. No auth needed.",
+      "_setup": "No setup required. Just uncomment this block.",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless"]
+    }
+  }
+}

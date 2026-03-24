@@ -1,0 +1,40 @@
+---
+name: digest
+description: Meeting digest — process meeting notes or transcripts into structured summaries and action items.
+---
+
+# Meeting Digest
+
+<!-- Use this after any meeting where you have notes or a transcript.
+     Your AI reads the raw input, extracts key information, and routes
+     action items to the right boards/pulses. -->
+
+## How to Use
+1. Drop your meeting notes or transcript into the conversation
+   - Plaud export, Otter transcript, manual notes — any format works
+2. Tell Claude which meeting it was (or let it figure it out from context)
+3. Claude will produce:
+   - **Summary** — 3-5 bullet points of what was discussed
+   - **Decisions made** — anything that was agreed on
+   - **Action items** — who owes what, with suggested due dates
+   - **Follow-ups** — things that need more discussion later
+   - **Pulse updates** — if action items map to existing pulses, update them
+
+## Processing Rules
+- Post the recap as an update on the meeting's Monday pulse (if one exists)
+- Create new pulses for action items that don't have one yet
+- When creating pulses for other people, put them on the right board (see board-reference skill)
+- Always include the "why" — not just "do X" but "do X because Y came up in the meeting"
+- Flag anything that needs Cameron's [YOUR NAME's] decision before it can move forward
+
+## Meeting Note Sources
+<!-- Configure where your meeting notes come from -->
+- **Plaud:** Export transcript to [YOUR_NOTES_PATH] folder
+- **Otter:** [Your export method]
+- **Manual notes:** Drop directly into conversation
+- **Slack huddle notes:** Pull from channel using Slack MCP
+
+## What NOT to Do
+- Don't create meeting pulses unless asked — the meeting itself isn't a task
+- Don't assign LOW values to other people's pulses — that's their estimate
+- Don't send Slack messages about action items without approval

@@ -1,0 +1,36 @@
+---
+name: people
+description: Org chart, bios, relationship context, personal details. Load before meeting prep or when someone is mentioned by name.
+---
+
+# People Reference
+
+<!-- This skill is your AI's address book. The more detail here, the better
+     your AI handles meeting prep, pulse routing, and relationship context.
+     Update it whenever you learn something new about someone. -->
+
+## Leadership / Your Direct Reports
+
+### [Name]
+- **Title:** [Their role]
+- **Reports to:** [Who]
+- **Manages:** [Who/what]
+- **Current focus:** [Their quarterly goals or main projects]
+- **Communication style:** [How to approach them]
+- **Personal:** [Family, interests, anything that helps build rapport]
+- **IDs:** Monday: [user_id], Slack: [slack_id]
+
+[Repeat for each direct report]
+
+## Cross-Functional Partners
+[People you work with regularly who don't report to you]
+
+## External Partners & Vendors
+[Agencies, consultants, key vendor contacts]
+
+## Branch/Team Managers
+[If applicable — the layer below your directs]
+
+## Personal Context Log
+<!-- Capture personal details as they surface: birthdays, family events,
+     hobbies, health situations. This helps your AI be thoughtful. -->
