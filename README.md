@@ -70,7 +70,8 @@ ai-chief-of-staff/
 │   ├── skills/
 │   │   ├── people/SKILL.md.template          # Org chart and people context
 │   │   ├── board-reference/SKILL.md.template # Board IDs, column mappings, group IDs
-│   │   └── digest/SKILL.md.template          # Meeting and document digest skill
+│   │   ├── digest/SKILL.md.template          # Meeting and document digest skill
+│   │   └── meeting-prep/SKILL.md.template    # Universal meeting prep framework
 │   └── memory/
 │       └── MEMORY.md.template       # Persistent memory system starter
 ├── 04-guides/
@@ -78,7 +79,8 @@ ai-chief-of-staff/
 │   ├── monday-workflow.md           # Pulse creation rules, board routing, triage
 │   ├── trust-building.md            # How to train the AI through corrections
 │   ├── tiered-access.md             # Scaling from one user to a full team
-│   └── first-thirty-days.md        # What to focus on in weeks 1-4
+│   ├── first-thirty-days.md        # What to focus on in weeks 1-4
+│   └── memory-patterns.md          # API gotchas, workflow patterns, lessons learned
 ├── 05-examples/
 │   ├── cameron-claude-md.md         # My actual CLAUDE.md (sanitized)
 │   ├── cameron-gm.md               # My /gm command

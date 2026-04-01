@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 — 2026-04-01
+
+New skill template and operational guide.
+
+- Added meeting-prep skill template (`03-templates/skills/meeting-prep/SKILL.md.template`) — universal meeting prep framework with standardized output format, meeting type definitions (huddle, sync, 1:1, O3, vendor), praise surfacing rules, and placeholder markers for customization
+- Added memory patterns guide (`04-guides/memory-patterns.md`) — practical lessons learned from 40+ sessions: Monday.com API gotchas (checklist HTML, UTC times, mentionsList, move_item_to_group), meeting workflow patterns, daily workflow patterns (/gm and /wrap), content rules, Google Drive conventions, and how to build your own memory system
+
 ## v0.1.0 — 2026-03-23
 
 Initial release.

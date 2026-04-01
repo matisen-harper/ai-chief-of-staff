@@ -1,0 +1,209 @@
+---
+name: meeting-prep
+description: Universal meeting prep framework. Referenced by /gm (huddle prep), /wrap (huddle forward), and invoked directly for syncs, 1:1s, and vendor meetings. Standardized format across all meeting types.
+---
+
+# /meeting-prep — Universal Meeting Prep Framework
+
+**This skill defines how your AI Chief of Staff prepares you for any meeting.** It is the source of truth for meeting prep format, content scope, and activity scanning rules across all meeting types.
+
+Other skills reference this framework:
+- `/gm` (Daily Huddle Prep) follows the Daily Huddle rules below
+- `/wrap` (Huddle Prep Forward) collects your notes for the next huddle
+- `/digest` references this for post-meeting processing
+
+## Meeting Types
+
+<!-- CUSTOMIZE: Update cadence, attendees, and triggers to match your meeting rhythm -->
+
+| Type | Cadence | Who | Trigger |
+|------|---------|-----|---------|
+| **Daily Huddle** | {{HUDDLE_DAYS}} {{HUDDLE_TIME}} | {{HUDDLE_ATTENDEES}} | Auto via `/gm` on huddle days |
+| **Leadership Sync** | {{SYNC_CADENCE}} | Full leadership team | Manual or calendar-triggered |
+| **Individual Sync** | {{INDIVIDUAL_CADENCE}} | 1:1 with each direct | Manual or calendar-triggered |
+| **Quarterly O3** | Once per quarter | 1:1, deeper conversation | Manual |
+| **Vendor/External** | As scheduled | External partners, vendors | Manual or calendar-triggered |
+
+## Universal Output Format
+
+All meeting prep follows this section order. **Every item under Praise, Discuss, Follow-ups, and Questions is a checklist item** so you can check them off during the meeting. Empty sections are omitted.
+
+<!-- CRITICAL: The HTML below uses double quotes on class attributes. Monday.com
+     renders blank checklists if you use single quotes. Keep double quotes. -->
+
+```html
+<b>MY NOTES</b> <!-- Huddle only, from /wrap the night before -->
+<ul class="checklist">
+<li class="checklist_task" dir="auto">Note from /wrap...</li>
+</ul>
+
+<b>PRAISE</b>
+<ul class="checklist">
+<li class="checklist_task" dir="auto"><b>[Person]</b> — [what they did]</li>
+</ul>
+
+<b>DISCUSS / MOVE ALONG</b>
+<ul class="checklist">
+<li class="checklist_task" dir="auto"><b>[Topic/Person]</b> — [context]</li>
+</ul>
+
+<b>FOLLOW-UPS</b>
+<ul class="checklist">
+<li class="checklist_task" dir="auto"><b>[Person]</b> — [item] — status?</li>
+</ul>
+
+<b>QUESTIONS</b>
+<ul class="checklist">
+<li class="checklist_task" dir="auto"><b>[Person]</b> — [question]</li>
+</ul>
+
+<b>FYI</b>
+<ul>
+<li>[Context item, relationship details — not checkable]</li>
+</ul>
+```
+
+**Rules:**
+- "My Notes" only exists for Daily Huddle (populated by `/wrap` the night before)
+- Relationship context always goes in FYI (non-checkable)
+- Total prep should be 8-15 items max for huddle, up to 20 for syncs
+- Keep each line item to ONE sentence — scannable in 2 minutes
+
+## Prep Details by Meeting Type
+
+### Daily Huddle
+
+**Praise:**
+- Direct reports ONLY — not front-line employees
+- Scan your leadership board for recent wins in the last 24 hours
+- If you have a praise tracker, check for undelivered praise items where the person will be in the meeting
+
+<!-- CUSTOMIZE: Replace with your praise tracker pulse ID if you use one -->
+<!-- Praise Tracker pulse: {{PRAISE_TRACKER_PULSE_ID}} -->
+
+**Discuss / Move Along:**
+- Status checks on active quarterly goal items
+- Accountability nudges
+- Decisions you need input on
+
+**Follow-ups:**
+- From yesterday's huddle digest ONLY
+- Action items you or others committed to
+- Questions that were deferred
+
+**Questions:**
+- Things you genuinely want input on from the team (2-3 max)
+
+**FYI:**
+- Relationship context for attendees (birthdays, health, family events)
+- Board movements that don't need discussion but you should know
+
+### Leadership Sync
+
+**Praise:**
+- Leadership team members + notable direct reports (checklist)
+
+**Discuss / Move Along:**
+- **Quarterly goal items only** — filter your leadership board for goal-tagged items
+- Quick glance at adjacent items but NOT a full board scan
+- Focus on quarterly goal progress, blockers, status changes
+
+**Follow-ups:**
+- **Last couple days of activity** focused on quarterly goals + dashboard trends
+- Any notifications or asks from team members that you may have missed
+- NOT from the last sync (too much has happened since then)
+
+**Questions:**
+- Goal-specific questions
+- Cross-functional items that need group discussion
+
+**FYI:**
+- Relationship context for attendees
+- Relevant external context (market conditions, upcoming deadlines)
+
+### Individual Sync (1:1s)
+
+**Praise:**
+- That person specifically — scan their recent work for recognition opportunities
+
+**Discuss / Move Along:**
+- **Goal-focused scan** of their board items — slightly larger scope than group sync
+- NOT a full board scan — you walk the board live during the meeting
+- Focus on their quarterly goals, critical numbers, blockers
+
+**Follow-ups:**
+- Last couple days of goal activity + dashboard for that person
+- Any asks or requests from them to you
+- Same principle as group sync — recent activity, not last meeting
+
+**Questions:**
+- Tailored to that person's goals and current projects
+
+**FYI:**
+- Relationship context (medium depth)
+
+### Quarterly O3
+
+**The AI's role is limited here. You drive these conversations.**
+
+**What the AI does:**
+1. Pull the last Quarterly O3 notes from your coaching/O3 tracking location
+<!-- CUSTOMIZE: Replace with your O3 notes location -->
+<!-- O3 notes location: {{O3_NOTES_GROUP_ID}} on {{O3_NOTES_BOARD}} -->
+2. Load `people` skill for deep bio pull — personal details, family, hobbies, health, recent life events
+3. Surface key themes from last O3:
+   - What they were struggling with
+   - What they asked for support on
+   - What feedback they gave you
+   - Personal updates (health, family, hobbies)
+4. Frame as conversation starters: "Last quarter [Name] was struggling with [topic] — how's that tracking?" / "[Name] had a family event — might be worth checking in"
+
+**What the AI does NOT do:**
+- No activity scan on their board
+- No discussion agenda — you use your standard question set live
+
+<!-- CUSTOMIZE: Replace with your O3 question set, or use these defaults -->
+**Standard O3 questions:**
+1. How are you doing personally?
+2. How are you doing professionally?
+3. Feedback for upper management?
+4. One thing to keep doing?
+5. One thing to do more often?
+6. Most fun recently?
+7. Biggest struggle/obstacle?
+8. What can we do to support you?
+
+### Vendor/External
+
+**Praise:** N/A (usually)
+
+**Discuss / Move Along:**
+- What you want from this meeting
+- Active projects/deliverables with this vendor
+- Outstanding items or blockers
+
+**Follow-ups:**
+- From last email, meeting, or interaction with this vendor
+- Outstanding deliverables or commitments
+
+**Questions:**
+- Prep questions informed by context
+
+**FYI:**
+- Deep relationship context (especially first meetings)
+- Background you should know walking in
+- Who the attendees are, their roles, prior interactions
+
+## Praise Opportunity Surfacing
+
+During ANY meeting prep, scan for undelivered praise:
+- Check your praise tracking system for items where the person (or their manager) will be in the meeting
+- Surface as: "You have undelivered praise for [Name] — good opportunity since you're meeting with [them/their manager] today"
+
+Also scan recent activity (leadership board, notifications, conversations) for NEW praise-worthy moments from attendees.
+
+## Where Meeting Prep Gets Posted
+
+<!-- CUSTOMIZE: Replace with your actual pulse IDs and board routing -->
+- **Daily Huddle:** Update on your huddle tracking pulse ({{HUDDLE_PULSE_ID}})
+- **All other meetings:** Update on the associated meeting pulse on your personal board. If no pulse exists, ask if you want one created.
