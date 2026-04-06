@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.1 — 2026-04-06
+
+Critical privacy update to agent sync guide.
+
+- **Rewrote Pattern 3 information flow** — default direction is now UPWARD only (leader agents → admin). The admin (CEO's COS) reads everything and decides what gets shared outward. Agents never auto-broadcast sensitive context.
+- **Added sensitivity filter** — personal/health info, HR matters, and anything shared in confidence NEVER goes on the shared board
+- **Added flow diagram** showing the hub-and-spoke model with admin as the decision point
+- **Revised examples** — removed examples that violated the privacy model, replaced with appropriate upward-flow examples
+
 ## v0.4.0 — 2026-04-06
 
 Auto-update check and agent sync foundation.

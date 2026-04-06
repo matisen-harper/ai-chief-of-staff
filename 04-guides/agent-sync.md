@@ -81,27 +81,68 @@ Create a Monday.com board called **"COS Shared Context"** (or similar). Structur
 3. Present to the user: "3 new items on the COS Shared Context board since your last check"
 4. After the user acknowledges, mark Status = "Acknowledged" (or "Applied" if the agent updated its own memory/config)
 
-**During /wrap or digests (writing):**
-1. When the agent learns something cross-cutting (affects other teams/agents), create a pulse on the shared board
+**During /wrap or digests (writing — UPWARD ONLY by default):**
+1. When a leader's agent learns something their admin/CEO needs to know, create a pulse on the shared board
 2. Set Source to identify which agent posted it
-3. Set Scope to who needs it
+3. Set Scope to "admin" (the admin's agent reads it)
+4. The admin decides what, if anything, gets shared back outward
 
-### Examples of What Goes on the Shared Board
+### Information Flow Direction — CRITICAL
 
-| Item | Category | Scope | Why it matters |
-|------|----------|-------|----------------|
-| "Variable Pricing Phase 2 pushed to June — Paul decision in Monday huddle" | Context | All | Every agent's project status needs updating |
-| "Developer Fabian Sync (Mon 10 AM) is Matisen's meeting, not Mike's" | Correction | Gerald | Gerald might flag it as Mike's without this |
-| "New /meeting-prep skill available — pull from GitHub repo v0.5.0" | Announcement | All | Supplements Pattern 2 with human-readable context |
-| "Amanda Ware's daughter Harlowe surgery Friday 4/10 — be gentle" | Context | All | Every agent interacting with Amanda should know |
-| "Ralph resignation effective April 17 — Houston CX staffing impact" | Context | All | Affects scheduling, hiring, and CX capacity |
+**The default direction is UPWARD.** Leader agents post to the shared board. The admin's agent (the CEO's COS) reads it all. The admin then decides what gets shared outward and to whom.
+
+This mirrors how a real Chief of Staff works: they hear everything, but they filter carefully. Not every piece of context belongs in every leader's briefing.
+
+```
+Gerald (Mike's COS) ──────→ Shared Board ──→ Albert (Cameron's COS)
+Matisen's COS ─────────────→ Shared Board ──→ Albert (Cameron's COS)
+                                                    │
+                                          Cameron decides
+                                          what flows back
+                                                    │
+                                          ┌─────────┴─────────┐
+                                          ▼                   ▼
+                                       Gerald          Matisen's COS
+                                    (only what's       (only what's
+                                     relevant)          relevant)
+```
+
+**Why this matters:** Leaders share sensitive things with their CEO in confidence — health issues, family situations, potential resignations, performance concerns. Broadcasting that to all agents violates trust and could create real problems.
+
+### What Goes UP (leader agents → admin)
+
+| Item | Category | Why it goes up |
+|------|----------|---------------|
+| "VP Phase 2 launch date needs discussion — movers have questions about anchoring" | Context | Admin needs to make a decision |
+| "Tampa OM onboarding hitting a snag — Stephen needs more field time" | Context | Admin tracks regional growth |
+| "Fort Worth crew scheduling conflict next week" | Context | Admin may need to coordinate across regions |
+| "Developer Fabian Sync (Mon 10 AM) is Matisen's meeting, not Cameron's" | Correction | Fixes admin's calendar routing |
+
+### What NEVER goes on the shared board
+
+- **Personal or health information** — even if it affects scheduling. The admin handles this privately.
+- **HR matters** — resignations, performance issues, disciplinary actions. These flow through private channels.
+- **Anything shared in confidence** — if a leader told the CEO something privately, their agent should not rebroadcast it.
+- **Information about someone's direct reports** that doesn't affect other regions.
+- **Gossip, speculation, or unconfirmed information.**
+
+### What the admin MAY choose to share outward
+
+The admin can post items to the shared board with a specific scope (e.g., "Gerald only" or "all") when they decide something is relevant. Examples:
+
+- "Q2 theme announced: [name]. All regions should update their boards." → Scope: all
+- "Pricing methodology change — anchor to Sun/Mon, discount for weekdays." → Scope: all
+- "New /meeting-prep skill available in the repo." → Scope: all (or use Pattern 2)
+
+**The admin always makes this call. Agents never auto-broadcast outward.**
 
 ### Getting Started with Pattern 3
 
 1. **Create the board.** Use the structure above. Keep it simple — you can always add columns later.
 2. **Add the board ID to each agent's CLAUDE.md.** Under the Monday.com section, add: `COS Shared Context Board: [BOARD_ID]`
-3. **Add a /gm step.** After Step 0 (repo check) and before Step 1 (read context), add a step that pulls new items from the shared board.
-4. **Add a /wrap step.** At the end of the wrap, check if anything learned today should be posted to the shared board.
+3. **Add a /gm step for the admin's agent.** After Step 0 (repo check) and before Step 1 (read context), pull new items from the shared board. Present to the admin for review.
+4. **Add a /wrap step for leader agents.** At the end of the wrap, check if anything learned today should be posted upward to the shared board. Apply the sensitivity filter — when in doubt, don't post.
+5. **Do NOT add a /gm shared board read to leader agents yet.** Until the admin has established what flows outward, leader agents should not be reading from the board. The admin controls the outward flow.
 
 ### What NOT to put on the shared board
 
@@ -109,21 +150,22 @@ Create a Monday.com board called **"COS Shared Context"** (or similar). Structur
 - Personal preferences or memory items — those belong in each agent's own memory
 - Completed task details — those live on each person's own board
 - Sensitive credentials or tokens — never on a shared board
+- Personal, health, or HR information — never, under any circumstances
 
 ---
 
 ## How the Two Patterns Work Together
 
-| Need | Pattern | Channel |
-|------|---------|---------|
-| New skill or template | Pattern 2 | GitHub repo → /gm auto-update |
-| Config change (permissions, MCP) | Pattern 2 | GitHub repo → /gm auto-update |
-| Bug fix in existing skill | Pattern 2 | GitHub repo → /gm auto-update |
-| Operational context change | Pattern 3 | Shared Monday board |
-| Cross-team correction | Pattern 3 | Shared Monday board |
-| Strategic decision | Pattern 3 | Shared Monday board |
-| Meeting outcome that affects others | Pattern 3 | Shared Monday board |
+| Need | Pattern | Channel | Direction |
+|------|---------|---------|-----------|
+| New skill or template | Pattern 2 | GitHub repo → /gm auto-update | Admin → all (automatic) |
+| Config change (permissions, MCP) | Pattern 2 | GitHub repo → /gm auto-update | Admin → all (automatic) |
+| Bug fix in existing skill | Pattern 2 | GitHub repo → /gm auto-update | Admin → all (automatic) |
+| Project update / blocker | Pattern 3 | Shared Monday board | Leader → admin |
+| Calendar or meeting correction | Pattern 3 | Shared Monday board | Leader → admin |
+| Company-wide decision | Pattern 3 | Shared Monday board | Admin → all (manual) |
+| Cross-region operational change | Pattern 3 | Shared Monday board | Admin → specific leaders (manual) |
 
-**Pattern 2 distributes tools. Pattern 3 distributes knowledge.**
+**Pattern 2 distributes tools (automatic, all agents). Pattern 3 distributes knowledge (upward by default, outward only with admin approval).**
 
-Start with Pattern 2 (already built into /gm). Add Pattern 3 when you have 3+ agents and find yourself manually relaying context between them.
+Start with Pattern 2 (already built into /gm). Add Pattern 3 when you have 3+ agents. Default to upward-only information flow. The admin is the information hub — just like a real Chief of Staff.
