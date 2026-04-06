@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0 — 2026-04-06
+
+Auto-update check and agent sync foundation.
+
+- **Added /gm auto-update check** (Step 0 in `03-templates/commands/gm.md.template`) — agents now check the COS repo for new commits during morning briefing. New skills, templates, and config updates surface automatically: "Cameron pushed v0.4.0 — want me to pull it in?"
+- **Added agent sync guide** (`04-guides/agent-sync.md`) — Pattern 2 (repo-based updates) and Pattern 3 (shared context board) for multi-agent coordination. Includes board setup instructions and /gm integration
+
 ## v0.3.0 — 2026-04-06
 
 Permissions setup and quality-of-life improvements.
