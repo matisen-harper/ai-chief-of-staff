@@ -1,13 +1,21 @@
 # Changelog
 
+## v0.4.2 — 2026-04-06
+
+Finalized agent sync privacy model.
+
+- **Upward = open.** Leader agents post almost everything upward (including HR, staffing, resignations). The admin is the CEO — they need full visibility.
+- **Outward = gated.** Admin's agent never auto-posts outward. Admin decides what flows down, case by case.
+- **Peer visibility = fine.** Leadership peers can see each other's posts — same access as existing shared boards.
+- **One exception:** Truly confidential disclosures — agent asks its user before posting.
+- **Added hierarchical scaling pattern** — each leader replicates the board pattern one level down for their directs. Each level aggregates and filters upward.
+
 ## v0.4.1 — 2026-04-06
 
-Critical privacy update to agent sync guide.
+Privacy update to agent sync guide (superseded by v0.4.2).
 
-- **Rewrote Pattern 3 information flow** — default direction is now UPWARD only (leader agents → admin). The admin (CEO's COS) reads everything and decides what gets shared outward. Agents never auto-broadcast sensitive context.
-- **Added sensitivity filter** — personal/health info, HR matters, and anything shared in confidence NEVER goes on the shared board
-- **Added flow diagram** showing the hub-and-spoke model with admin as the decision point
-- **Revised examples** — removed examples that violated the privacy model, replaced with appropriate upward-flow examples
+- Initial privacy model — overly restrictive, blocked HR/sensitive info from flowing up
+- Corrected after discussion: the gate is on outward/lateral flow, not upward flow
 
 ## v0.4.0 — 2026-04-06
 

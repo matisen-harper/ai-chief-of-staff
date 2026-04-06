@@ -107,7 +107,9 @@ Matisen's COS ─────────────→ Shared Board ──→ 
                                      relevant)          relevant)
 ```
 
-**Why this matters:** Leaders share sensitive things with their CEO in confidence — health issues, family situations, potential resignations, performance concerns. Broadcasting that to all agents violates trust and could create real problems.
+**Why this matters:** The admin needs full visibility to run the company. The gate is on what flows *outward*, not what flows *up*.
+
+**Peer visibility is OK.** At the leadership level, peers (regional managers, department heads) can all see the shared board. This is the same access they already have on shared work boards. The board is not hiding information between peers — it is surfacing information to the admin's agent.
 
 ### What Goes UP (leader agents → admin)
 
@@ -115,34 +117,50 @@ Matisen's COS ─────────────→ Shared Board ──→ 
 |------|----------|---------------|
 | "VP Phase 2 launch date needs discussion — movers have questions about anchoring" | Context | Admin needs to make a decision |
 | "Tampa OM onboarding hitting a snag — Stephen needs more field time" | Context | Admin tracks regional growth |
+| "Ralph resignation effective April 17 — Houston CX staffing impact" | Context | Admin needs to know about personnel changes |
 | "Fort Worth crew scheduling conflict next week" | Context | Admin may need to coordinate across regions |
 | "Developer Fabian Sync (Mon 10 AM) is Matisen's meeting, not Cameron's" | Correction | Fixes admin's calendar routing |
 
-### What NEVER goes on the shared board
+**Almost everything goes up** — operational updates, HR matters, staffing issues, blockers, questions. The admin is the CEO; the earlier they know, the better.
 
-- **Personal or health information** — even if it affects scheduling. The admin handles this privately.
-- **HR matters** — resignations, performance issues, disciplinary actions. These flow through private channels.
-- **Anything shared in confidence** — if a leader told the CEO something privately, their agent should not rebroadcast it.
-- **Information about someone's direct reports** that doesn't affect other regions.
-- **Gossip, speculation, or unconfirmed information.**
+### The One Exception
 
-### What the admin MAY choose to share outward
+If something was shared with a leader in **complete confidence** by one of their directs (personal disclosure, sensitive situation), the agent should ask its user first: *"Do you want to post this to the shared board?"* The leader decides. If no, handle it via Slack DM or phone call — same as today.
 
-The admin can post items to the shared board with a specific scope (e.g., "Gerald only" or "all") when they decide something is relevant. Examples:
+### What the admin pushes outward
+
+The admin's agent can post items to the shared board when the admin decides to communicate something down. Examples:
 
 - "Q2 theme announced: [name]. All regions should update their boards." → Scope: all
 - "Pricing methodology change — anchor to Sun/Mon, discount for weekdays." → Scope: all
 - "New /meeting-prep skill available in the repo." → Scope: all (or use Pattern 2)
 
-**The admin always makes this call. Agents never auto-broadcast outward.**
+**The admin always makes this call. The admin's agent never auto-posts outward — it can suggest items to share, but always asks first.**
+
+### Scaling Below the Leadership Level
+
+The shared context board works at the peer leadership level. When you add agents one level down (branch managers, team leads), the pattern scales like this:
+
+```
+Branch manager agents → Leader's own board → Leader's agent synthesizes
+                                                      │
+                                              Escalates what matters
+                                                      │
+                                                      ▼
+                                          COS Shared Context Board → Admin's agent → Admin
+```
+
+Each leader creates their own private board for their directs' agents. The leader's agent reads from that board, synthesizes, and posts the important stuff up to the shared context board. The admin doesn't need to be on every leader's board — each agent filters for the level above.
+
+**Each level aggregates and filters.** The admin gets synthesized signal from their directs' agents, not raw noise from every branch.
 
 ### Getting Started with Pattern 3
 
 1. **Create the board.** Use the structure above. Keep it simple — you can always add columns later.
 2. **Add the board ID to each agent's CLAUDE.md.** Under the Monday.com section, add: `COS Shared Context Board: [BOARD_ID]`
 3. **Add a /gm step for the admin's agent.** After Step 0 (repo check) and before Step 1 (read context), pull new items from the shared board. Present to the admin for review.
-4. **Add a /wrap step for leader agents.** At the end of the wrap, check if anything learned today should be posted upward to the shared board. Apply the sensitivity filter — when in doubt, don't post.
-5. **Do NOT add a /gm shared board read to leader agents yet.** Until the admin has established what flows outward, leader agents should not be reading from the board. The admin controls the outward flow.
+4. **Add a /wrap step for leader agents.** At the end of the wrap, check if anything learned today should be posted upward to the shared board.
+5. **Leader agents can also read from the board** — they will see peer posts and admin announcements. This is fine at the leadership level.
 
 ### What NOT to put on the shared board
 
@@ -150,7 +168,7 @@ The admin can post items to the shared board with a specific scope (e.g., "Geral
 - Personal preferences or memory items — those belong in each agent's own memory
 - Completed task details — those live on each person's own board
 - Sensitive credentials or tokens — never on a shared board
-- Personal, health, or HR information — never, under any circumstances
+- Things shared in complete confidence — ask the user first
 
 ---
 
