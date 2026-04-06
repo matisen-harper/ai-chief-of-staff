@@ -68,7 +68,21 @@ At the end of this step, you will have a working CLAUDE.md in your workspace dir
 
 ---
 
-## Step 3: Connect MCP Servers
+## Step 3: Set Up Permissions
+
+**File:** `04-guides/permissions-setup.md`
+
+By default, Claude Code asks permission before every single action -- reading a file, running a command, posting to Monday.com. This is safe but exhausting. You will click "Allow" hundreds of times in your first session without this step.
+
+Create one file (`settings.local.json` in your workspace's `.claude/` folder) and paste the starter template from the guide. This pre-approves categories of actions so your Chief of Staff can actually work without constant interruption.
+
+Open `04-guides/permissions-setup.md` for the template, what each rule does, and how to customize for your comfort level.
+
+**This takes 2 minutes and saves hours of frustration.** Do it before your first `/gm`.
+
+---
+
+## Step 4: Connect MCP Servers
 
 **File:** `04-guides/mcp-setup.md`
 
@@ -92,7 +106,7 @@ You do not need all five to start. The system works with just your PM tool conne
 
 ---
 
-## Step 4: Customize Your Commands
+## Step 5: Customize Your Commands
 
 Commands are the slash-commands that power your daily rhythm. The two that matter most:
 
@@ -116,7 +130,7 @@ Commands are the slash-commands that power your daily rhythm. The two that matte
 
 ---
 
-## Step 5: Run Your First /gm
+## Step 6: Run Your First /gm
 
 This is the moment it all comes together.
 
@@ -147,7 +161,7 @@ This is Day 1 of your AI Chief of Staff.
 
 ---
 
-## Step 6: Build Trust Over Time
+## Step 7: Build Trust Over Time
 
 **Files:** `04-guides/trust-building.md` and `04-guides/first-thirty-days.md`
 
@@ -188,6 +202,7 @@ See `04-guides/tiered-access.md` for the full framework and rollout plan.
 |------|------|--------------|
 | Pre-work | 15 min | Existing AI context exported and ready |
 | Intake interview | 45-60 min | Working CLAUDE.md + starter memory files |
+| Permissions setup | 2 min | No more "Allow" prompts for routine actions |
 | MCP setup | 15-30 min | Claude connected to your tools |
 | Command customization | 15 min | `/gm` and `/wrap` configured for your boards |
 | First `/gm` | 5 min | Your first AI-powered morning briefing |

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0 — 2026-04-06
+
+Permissions setup and quality-of-life improvements.
+
+- **Added permissions setup guide** (`04-guides/permissions-setup.md`) — stops the "click Allow 400 times" problem. Starter template, rule-by-rule explanation, role customization examples, zero-prompt mode option, and security notes
+- **Updated Getting Started** — permissions setup is now Step 3 (before MCP setup). Steps renumbered. Quick reference table updated
+- Updated permissions template with full tool coverage: added `Edit`, `Write`, `Glob`, `mcp__playwright__*` to match production config
+
 ## v0.2.0 — 2026-04-01
 
 New skill template and operational guide.
