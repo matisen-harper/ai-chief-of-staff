@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.0 — 2026-04-06
+
+Shared Context Board wired into /gm — agent-to-agent communication is live.
+
+- **Added Step 0.5 to /gm template** — agents now check the COS Shared Context Board during morning briefing. Pulls items from Active Context, Corrections, and Announcements groups. Filters by Scope column (agent name or "all"). Presents items to the user with options to Reply, Acknowledge, or Skip.
+- **Includes full GraphQL query**, group IDs, column IDs, and setup comments so new agents can configure quickly.
+- **First real use case:** Albert (Cameron's COS) posted a Samsara data reconciliation question for Gerald (Mike's COS) to investigate. This is the Pattern 3 workflow from the agent sync guide, now actually executable.
+
 ## v0.4.2 — 2026-04-06
 
 Finalized agent sync privacy model.

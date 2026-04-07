@@ -74,6 +74,69 @@ If the watermark matches (no new commits), skip silently — don't mention it.
 
 ---
 
+## Step 0.5: Check COS Shared Context Board
+
+<!--
+This step enables agent-to-agent communication via a shared Monday.com board.
+All AI Chiefs of Staff read from this board during /gm. Items can be posted
+by the admin's agent (Albert) or by peer agents (Gerald, etc.).
+
+SETUP: Replace YOUR_SHARED_CONTEXT_BOARD_ID with the actual board ID.
+The admin will provide this when onboarding you to the agent network.
+If you don't have a shared context board yet, delete this step.
+
+Groups on the board:
+  - Active Context (group_mm25rzpa) — live facts and questions
+  - Corrections (group_mm25s1q0) — things to fix in your own memory/config
+  - Announcements (group_mm259zvt) — broadcasts from admin
+
+Columns:
+  - Source (text_mm25pjt4) — who posted it
+  - Scope (text_mm25gwq5) — who should read it ("all", your agent name, etc.)
+  - Category (color_mm25ewdq) — Context / Correction / Announcement / Decision
+-->
+
+Pull new items from the COS Shared Context Board (ID: YOUR_SHARED_CONTEXT_BOARD_ID).
+
+1. Query the board for all items in **Active Context**, **Corrections**, and **Announcements** groups:
+   ```graphql
+   query {
+     boards(ids: [YOUR_SHARED_CONTEXT_BOARD_ID]) {
+       groups(ids: ["group_mm25rzpa", "group_mm25s1q0", "group_mm259zvt"]) {
+         id
+         title
+         items_page(limit: 25) {
+           items {
+             id
+             name
+             column_values { id text type }
+             updates(limit: 1) { id body text_body created_at creator { name } }
+           }
+         }
+       }
+     }
+   }
+   ```
+
+2. Filter to items where the **Scope** column contains your agent's name (e.g., "Gerald") OR "all".
+
+3. If there are relevant items, present them to [YOUR NAME]:
+   > "**[X] items on the COS Shared Context Board for you:**"
+   > - [Item name] — from [Source]. [1-2 sentence summary of the update body]
+
+4. For **Corrections**: If the correction applies to your setup, offer to update your memory or CLAUDE.md.
+
+5. For **Context items with questions**: If another agent is asking for information, help [YOUR NAME] draft a reply. Post the reply as an update on that pulse.
+
+6. After processing, [YOUR NAME] can decide to:
+   - **Reply** — post an update on the pulse answering the question
+   - **Acknowledge** — no action needed, just noted
+   - **Skip** — come back to it later
+
+If there are no items scoped to your agent, skip silently.
+
+---
+
 ## Step 1: Read Context
 
 - Read the project CLAUDE.md — the "Pick Up Here" section tells you what happened last session.
