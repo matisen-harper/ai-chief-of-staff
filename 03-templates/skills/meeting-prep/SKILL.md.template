@@ -26,7 +26,15 @@ Other skills reference this framework:
 
 ## Universal Output Format
 
-All meeting prep follows this section order. **Every item under Praise, Discuss, Follow-ups, and Questions is a checklist item** so you can check them off during the meeting. Empty sections are omitted.
+All meeting prep follows this section order. **Every item under Praise, QG Check-Ins/QG Attention Items, Discuss, Follow-ups, and Questions is a checklist item** so you can check them off during the meeting. Empty sections are omitted.
+
+**For Individual Syncs and Leadership Syncs**, quarterly goal items get their own dedicated section SEPARATE from Discuss / Move Along:
+- **Individual Sync** → section is called **QG CHECK-INS** (1:1 focus on that person's goals)
+- **Leadership Sync** → section is called **QG ATTENTION ITEMS** (group-level goal review)
+
+**Discuss / Move Along** is reserved for non-QG items: operational topics, new issues, decisions, etc.
+
+**Daily Huddle** does NOT split — QG status checks stay in Discuss / Move Along (huddles are too fast for a separate section).
 
 <!-- CRITICAL: The HTML below uses double quotes on class attributes. Monday.com
      renders blank checklists if you use single quotes. Keep double quotes. -->
@@ -42,7 +50,12 @@ All meeting prep follows this section order. **Every item under Praise, Discuss,
 <li class="checklist_task" dir="auto"><b>[Person]</b> — [what they did]</li>
 </ul>
 
-<b>DISCUSS / MOVE ALONG</b>
+<b>QG CHECK-INS</b> <!-- Individual Sync: "QG CHECK-INS" / Leadership Sync: "QG ATTENTION ITEMS" / Huddle: omit, QG items go in Discuss -->
+<ul class="checklist">
+<li class="checklist_task" dir="auto"><b>[Goal Name — Critical #/QG]</b> — [status, active pulses, question]</li>
+</ul>
+
+<b>DISCUSS / MOVE ALONG</b> <!-- Non-QG items only for syncs; all items for huddles -->
 <ul class="checklist">
 <li class="checklist_task" dir="auto"><b>[Topic/Person]</b> — [context]</li>
 </ul>
@@ -65,9 +78,11 @@ All meeting prep follows this section order. **Every item under Praise, Discuss,
 
 **Rules:**
 - "My Notes" only exists for Daily Huddle (populated by `/wrap` the night before)
+- QG Check-Ins / QG Attention Items only exist for Individual and Leadership syncs — NOT huddles
 - Relationship context always goes in FYI (non-checkable)
 - Total prep should be 8-15 items max for huddle, up to 20 for syncs
 - Keep each line item to ONE sentence — scannable in 2 minutes
+- **Dashboard verification hard gate:** Before any sync prep, verify dashboard claims against source boards. Never echo status without checking.
 
 ## Prep Details by Meeting Type
 
@@ -103,10 +118,15 @@ All meeting prep follows this section order. **Every item under Praise, Discuss,
 **Praise:**
 - Leadership team members + notable direct reports (checklist)
 
-**Discuss / Move Along:**
-- **Quarterly goal items only** — filter your leadership board for goal-tagged items
-- Quick glance at adjacent items but NOT a full board scan
+**QG Attention Items:**
+- Filter your leadership board for goal-tagged items across all team members
 - Focus on quarterly goal progress, blockers, status changes
+- Group by person or by goal theme depending on what's clearest
+
+**Discuss / Move Along:**
+- Non-QG operational items that need group attention
+- Decisions you need input on
+- Cross-functional items, announcements, new issues
 
 **Follow-ups:**
 - **Last couple days of activity** focused on quarterly goals + dashboard trends
@@ -126,10 +146,15 @@ All meeting prep follows this section order. **Every item under Praise, Discuss,
 **Praise:**
 - That person specifically — scan their recent work for recognition opportunities
 
-**Discuss / Move Along:**
-- **Goal-focused scan** of their board items — slightly larger scope than group sync
+**QG Check-Ins:**
+- Filter their board items for goal-tagged items
+- Group by goal/critical number — each Critical # gets its own line
+- Include active pulse count, status, blockers, and a pointed question
 - NOT a full board scan — you walk the board live during the meeting
-- Focus on their quarterly goals, critical numbers, blockers
+
+**Discuss / Move Along:**
+- Non-QG items that still need attention: new issues, operational topics, decisions
+- Anything surfaced from recent activity that isn't tied to a quarterly goal
 
 **Follow-ups:**
 - Last couple days of goal activity + dashboard for that person
