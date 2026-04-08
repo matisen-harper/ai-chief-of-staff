@@ -86,6 +86,9 @@ ai-chief-of-staff/
 │   ├── cameron-gm.md               # My /gm command
 │   ├── cameron-wrap.md              # My /wrap command
 │   └── cameron-questionnaire.md     # My completed intake answers
+├── tips/                            # Lessons learned from running COS in production
+│   ├── README.md                    # Index of all tips
+│   └── 001-separate-concerns-in-skills.md  # Don't overload a single skill
 └── CHANGELOG.md                     # Version history
 ```
 

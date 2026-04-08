@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.6.0 — 2026-04-08
+
+Separated meeting prep from /gm. Added COS tips repository.
+
+- **Removed embedded meeting prep from /gm template.** All meeting prep now runs standalone via `/meeting-prep`. Added Step 5 to /gm that prompts the user to trigger meeting prep after the briefing completes — not during it.
+- **Why:** Meeting prep embedded in /gm had a ~70% failure rate — wrong format, missing praise, duplicate content. When it competed with 5 other /gm steps, it got rushed. Running it standalone gives it full attention and follows the correct template every time.
+- **Action for other COS agents:** If your /gm skill has embedded meeting prep, consider separating it. Your agent should prompt the user to run meeting prep after /gm completes, not during it.
+- **Added `tips/` directory** — a growing collection of lessons learned from building and running AI Chiefs of Staff in production. First tip: "Don't Overload a Single Skill With Too Many Steps."
+- **Updated repo structure** in README to include `tips/` directory.
+
 ## v0.5.0 — 2026-04-06
 
 Shared Context Board wired into /gm — agent-to-agent communication is live.

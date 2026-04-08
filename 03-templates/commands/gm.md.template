@@ -450,3 +450,26 @@ If the /gm triage or board review requires sending Slack messages:
 4. **Never send Slack messages without explicit approval.**
 
 Always confirm what you did after each batch of changes.
+
+## Step 5: Meeting Prep Prompts
+
+**Meeting prep is NOT part of /gm.** It runs separately via `/meeting-prep` so it gets full attention and follows the correct format for each meeting type.
+
+At the end of /gm, list [YOUR NAME]'s meetings for the day and prompt:
+- "You have [N] meetings today. Want me to run /meeting-prep for any of these?"
+- List each meeting with time and type (huddle, sync, vendor, etc.)
+- [YOUR NAME] picks which ones to prep. Run them one at a time with full focus.
+
+<!--
+WHY THIS IS SEPARATE:
+Meeting prep embedded inside /gm had a ~70% failure rate in production.
+Wrong format, missing praise, duplicate content. When it competed with
+5 other /gm steps for attention, it got rushed every time.
+
+Running it as a standalone invocation gives it full context window attention
+and lets it follow its own template without interference. Same data, same
+template — but dramatically better output.
+
+If you're tempted to add meeting prep back into /gm as "just one more step,"
+don't. See tips/001-separate-concerns-in-skills.md for the full reasoning.
+-->
