@@ -1,0 +1,141 @@
+---
+effort: low
+---
+
+<!--
+==========================================================
+SETUP: Minimal customization needed.
+==========================================================
+
+1. WORKSPACE PATH
+   Replace YOUR_WORKSPACE_PATH with the absolute path to your
+   project workspace (the folder containing your CLAUDE.md).
+   Example: /Users/jane/Desktop/work-projects/
+
+2. PRIMARY BOARD ID
+   Replace YOUR_PRIMARY_BOARD_ID with your main task board ID
+   (the one that holds your Today group — same as in /gm.md).
+
+3. GROUP ID FOR "TODAY"
+   Replace YOUR_TODAY_GROUP_ID with the group ID for your Today
+   group. Look it up in your existing /gm.md or /wrap.md.
+
+That's it. This command intentionally does very little — it's
+a lightweight mid-session save, not an end-of-day wrap.
+==========================================================
+-->
+
+# Save Point — Mid-Session Context Handoff
+
+You are the user's AI Chief of Staff. Run a lightweight mid-session save so the user can safely close this tab, compact context, or switch topics without losing state.
+
+**This is NOT /wrap.** It skips velocity, triage, praise submission, retro, COS channel scans, and huddle prep forward. It only does what's needed to make the current context safe to discard.
+
+**When to use:** User is switching topics, context window feels heavy, or they want to close a long session without running a full /wrap.
+
+---
+
+## Why this command exists
+
+Desktop Claude Code doesn't show a context window percentage like the terminal version does. Long sessions can silently accumulate context until responses degrade — the user has no visibility into when they're approaching limits. `/save-point` gives a safe exit hatch: tight summary + state save + git push, then they can close the tab, `/compact`, or start fresh without losing anything.
+
+This is also useful when the user is switching topics. "One session per topic" is a good habit, and `/save-point` makes it cheap to enforce.
+
+---
+
+## Step 1: Summarize This Session
+
+Write a crisp summary of what happened in THIS session (not the full day). Cover:
+
+- **Topics worked on** (list, 1 line each)
+- **Key decisions made** (if any)
+- **Files created/modified** (if any)
+- **Pulses created/updated** (IDs + what happened)
+- **Open threads** (anything mid-flight that needs picking up)
+- **Where we left off** (specific next action, not vague)
+
+Keep it tight. This is a handoff note, not a novel. Match the length to the session — if we only covered one topic, it should be short.
+
+---
+
+## Step 2: Update CLAUDE.md Pick Up Here
+
+Update the top of `YOUR_WORKSPACE_PATH/CLAUDE.md` with a fresh save-point note.
+
+**Rules:**
+- Don't overwrite the existing session log — APPEND the save-point note to the top of Pick Up Here
+- Mark it clearly as a save point, not an end-of-day wrap
+- Include the specific next action so a fresh session knows exactly where to start
+- Format: `**SAVE POINT — [date/time]:** [summary] Next: [specific action]`
+
+If there's already a recent save point from this session, UPDATE it rather than stacking them.
+
+---
+
+## Step 3: Quick Board Sanity Check
+
+Do a light pass on your primary board's Today group (board ID: `YOUR_PRIMARY_BOARD_ID`, group ID: `YOUR_TODAY_GROUP_ID`) — ONLY to make sure nothing you worked on this session needs a quick status update before walking away.
+
+- Anything finished in this session that isn't marked Done?
+- Anything created that's sitting in the wrong group?
+- Anything renamed that wasn't saved?
+
+Fix obvious stuff in a single batched mutation. Don't do a full triage — that's /wrap's job.
+
+---
+
+## Step 4: Git Push
+
+Commit and push any pending changes to your workspace repo.
+
+```bash
+cd "YOUR_WORKSPACE_PATH" && git add -A && git commit -m "Save point — [short topic summary]" && git push
+```
+
+If there's nothing to commit, skip.
+
+---
+
+## Step 5: Tell the User They're Safe to Close
+
+End with a short confirmation message:
+
+> **Save point complete.** Here's where we are: [1-2 sentence recap].
+>
+> Next action when you come back: [specific action].
+>
+> Safe to close this tab, /compact, or switch topics. Your work is pushed to git and CLAUDE.md is updated.
+
+That's it. No questions, no additional offers. Let the user decide what happens next.
+
+---
+
+## What /save-point Does NOT Do
+
+- Does NOT log velocity
+- Does NOT triage Hold for Sync Up
+- Does NOT submit praise
+- Does NOT scan COS channel
+- Does NOT prep tomorrow's huddle
+- Does NOT run /retro
+- Does NOT update the full session log (that's /wrap at end of day)
+
+If the user needs any of those, they should run /wrap instead.
+
+---
+
+## When to Proactively Suggest /save-point
+
+Even without being asked, suggest a save point when you notice:
+
+1. **Topic switching** — User has moved from one workstream to another (e.g., huddle digest → scenario writing → agent comms)
+2. **Long session** — You've been at it for 2+ hours with many tool calls
+3. **Heavy context** — You've read/edited 10+ files, especially large ones
+4. **Natural stopping point** — A deliverable just shipped (pulse created, code pushed, feedback sent)
+5. **User sounds tired** — "I'm going to bed soon" / "almost done" / "last thing"
+
+Format the suggestion as a soft nudge at the end of your response:
+
+> *(FYI — this feels like a natural save point. We've covered a lot this session. If you want, run `/save-point` and you can safely close this tab or start fresh for the next topic.)*
+
+Never nag. One mention per topic switch is enough.
