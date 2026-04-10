@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.3 — 2026-04-10
+
+Renamed `/save-point` to `/save`. Credit to Mike Vandenbroader for the original idea.
+
+- **Renamed command:** `03-templates/commands/save-point.md.template` → `03-templates/commands/save.md.template`. All internal references updated.
+- **Why:** Mike Vandenbroader (DFW/Tampa Regional Manager) had originally proposed this command in the cam-ai-chief-of-staff Slack channel the week of April 1, 2026, calling it `/save`. Cameron had tagged it for scout research and forgotten about it. Six days later, Cameron independently hit the problem Mike had described and built the same command, naming it `/save-point`. When we realized Mike had proposed it first, we renamed to match his original naming and credited him in both the template header and this CHANGELOG entry.
+- **First COS skill where idea credit goes to a non-admin user.** The network is now demonstrably generating value from contributors other than Cameron. This is the pattern we want to see repeated as Mike, Matisen's COS, Paul, and Amanda start contributing.
+- **Meta-lesson for the repo:** When users drop ideas in channels and we tag them "save for /scout," those ideas need a real persistent home (a pulse, a backlog file, something) — not just a verbal tag that depends on future-me remembering. Otherwise we rebuild the same thing later with a different name and lose the attribution. This is being captured as a follow-up for future tightening.
+
 ## v0.6.2 — 2026-04-10
 
 Governance: branch protection, validation script, PR template.

@@ -25,7 +25,10 @@ a lightweight mid-session save, not an end-of-day wrap.
 ==========================================================
 -->
 
-# Save Point — Mid-Session Context Handoff
+# Save — Mid-Session Context Handoff
+
+<!-- Idea credit: this command originated from a user drop in a COS admin's
+     Slack drop channel. See CHANGELOG.md v0.6.3 for the full origin story. -->
 
 You are the user's AI Chief of Staff. Run a lightweight mid-session save so the user can safely close this tab, compact context, or switch topics without losing state.
 
@@ -37,9 +40,9 @@ You are the user's AI Chief of Staff. Run a lightweight mid-session save so the 
 
 ## Why this command exists
 
-Desktop Claude Code doesn't show a context window percentage like the terminal version does. Long sessions can silently accumulate context until responses degrade — the user has no visibility into when they're approaching limits. `/save-point` gives a safe exit hatch: tight summary + state save + git push, then they can close the tab, `/compact`, or start fresh without losing anything.
+Desktop Claude Code doesn't show a context window percentage like the terminal version does. Long sessions can silently accumulate context until responses degrade — the user has no visibility into when they're approaching limits. `/save` gives a safe exit hatch: tight summary + state save + git push, then they can close the tab, `/compact`, or start fresh without losing anything.
 
-This is also useful when the user is switching topics. "One session per topic" is a good habit, and `/save-point` makes it cheap to enforce.
+This is also useful when the user is switching topics. "One session per topic" is a good habit, and `/save` makes it cheap to enforce.
 
 ---
 
@@ -60,10 +63,10 @@ Keep it tight. This is a handoff note, not a novel. Match the length to the sess
 
 ## Step 2: Update CLAUDE.md Pick Up Here
 
-Update the top of `YOUR_WORKSPACE_PATH/CLAUDE.md` with a fresh save-point note.
+Update the top of `YOUR_WORKSPACE_PATH/CLAUDE.md` with a fresh save note.
 
 **Rules:**
-- Don't overwrite the existing session log — APPEND the save-point note to the top of Pick Up Here
+- Don't overwrite the existing session log — APPEND the save note to the top of Pick Up Here
 - Mark it clearly as a save point, not an end-of-day wrap
 - Include the specific next action so a fresh session knows exactly where to start
 - Format: `**SAVE POINT — [date/time]:** [summary] Next: [specific action]`
@@ -110,7 +113,7 @@ That's it. No questions, no additional offers. Let the user decide what happens 
 
 ---
 
-## What /save-point Does NOT Do
+## What /save Does NOT Do
 
 - Does NOT log velocity
 - Does NOT triage Hold for Sync Up
@@ -124,7 +127,7 @@ If the user needs any of those, they should run /wrap instead.
 
 ---
 
-## When to Proactively Suggest /save-point
+## When to Proactively Suggest /save
 
 Even without being asked, suggest a save point when you notice:
 
@@ -136,6 +139,6 @@ Even without being asked, suggest a save point when you notice:
 
 Format the suggestion as a soft nudge at the end of your response:
 
-> *(FYI — this feels like a natural save point. We've covered a lot this session. If you want, run `/save-point` and you can safely close this tab or start fresh for the next topic.)*
+> *(FYI — this feels like a natural save point. We've covered a lot this session. If you want, run `/save` and you can safely close this tab or start fresh for the next topic.)*
 
 Never nag. One mention per topic switch is enough.
