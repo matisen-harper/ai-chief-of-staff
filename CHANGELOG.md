@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.6.2 — 2026-04-10
+
+Governance: branch protection, validation script, PR template.
+
+After a version collision surfaced a gap in how changes reach the shared repo (v0.6.0 got used twice — once by Wednesday-Cameron and once by Friday-Cameron working in completely different contexts), we added real safeguards before the COS network scales to multiple contributors.
+
+- **Branch protection enabled on `main`** — direct push is now blocked. All changes must go through a pull request. Required approvals start at 0 (just enforces the PR workflow) and will be bumped to 1 when external contributors start pushing.
+- **`scripts/validate-template.sh`** — Pre-push validation script that scans proposed templates for Einstein-specific strings, personal names, known board/channel IDs, and obvious secret patterns (API keys, Slack tokens, AWS credentials, JWTs, GitHub PATs). Returns exit 1 on any flag so it can gate CI later.
+- **`.github/pull_request_template.md`** — Every PR now has to answer: what problem does this solve, why is it universal, what got generalized, what could break. Plus a validation checklist and a deployment impact marker (breaking / noticeable / transparent).
+- **Secret scanning confirmed enabled** — GitHub's built-in secret scanning runs automatically on this public repo. Catches anything the manual validator misses.
+
+This is the first iteration of COS repo governance. When Gerald, Matisen's COS, or Paul's COS start actively contributing, bump required PR approvals from 0 to 1 so someone other than the author has to look at every change.
+
 ## v0.6.1 — 2026-04-10
 
 New command for mid-session handoff + refined agent sync conventions.
