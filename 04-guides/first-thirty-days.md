@@ -2,6 +2,8 @@
 
 A week-by-week guide from setup to daily rhythm. The system improves continuously, but after 30 days you should have a working AI chief of staff that genuinely knows your operation.
 
+**Important: All commands and skills are available from day one.** This guide is about building habits and checking that skills are sticking, not gating access. You can run `/digest`, `/meeting-prep`, or any other command whenever you need it. The weekly milestones below are check-ins, not unlock gates.
+
 ---
 
 ## Day 1: Foundation
@@ -10,13 +12,16 @@ A week-by-week guide from setup to daily rhythm. The system improves continuousl
 
 Expect this to take 30-45 minutes. Be specific. The more detail you give, the better Claude performs from day one. If you filled out the questionnaire reference ahead of time, this goes faster.
 
-**Connect your first MCP server.** Monday.com is recommended because it's the easiest to set up (10 minutes) and gives Claude immediate visibility into your work. See the MCP setup guide for step-by-step instructions.
+**Commands and skills get installed during the intake.** As part of the intake wrap-up, Claude customizes the command and skill templates with your board IDs, column mappings, and preferences, then installs them. By the time intake is done, you have working `/gm`, `/wrap`, `/save`, and all the core skills (digest, meeting-prep, people, board-reference). Run `/commands` anytime to see the full list.
+
+**Connect your MCP servers.** Claude walks you through this interactively during the intake. Monday.com first (it's the foundation for most commands), then Calendar, Slack, Gmail, Drive -- in whatever order makes sense for your workflow. Each connection takes 5-10 minutes.
 
 **Run /gm for the first time.** This is your morning briefing. Claude will pull your calendar, scan your board, and give you a summary of the day. It won't be perfect -- it doesn't know your preferences yet. That's fine. The point is to see the shape of the workflow.
 
 By the end of day 1, you should have:
 - A CLAUDE.md file (80-120 lines)
-- One MCP server connected
+- MCP servers connected (at least Monday.com)
+- All commands and skills installed and available
 - Your first morning briefing completed
 - A sense of what this system can do
 
@@ -35,7 +40,13 @@ Examples of corrections worth making:
 - "That meeting is Paul's, not mine. We share a calendar."
 - "Wrong group -- that should be This Week, not Today. I'm not doing it until Thursday."
 
-**Don't add more MCP servers yet.** Resist the urge to connect everything at once. Master the Monday.com + /gm workflow first. Adding Slack and Calendar in week 1 creates too many variables when you're still calibrating the basics.
+**Try any skill that fits your day.** Have a meeting? Run `/meeting-prep` before it, then `/digest` after. Need to check what commands are available? Run `/commands`. The skills are all live -- use them when they're relevant, not on a schedule.
+
+**Week 1 check-in — ask yourself:**
+- Am I running /gm every morning? If not, what's the friction?
+- Have I corrected at least 3-5 errors? (If not, Claude isn't perfect yet -- you're probably letting things slide)
+- Have I tried /digest or /meeting-prep at least once?
+- Is the "Pick Up Here" section getting updated? (If not, sessions are starting from zero)
 
 By the end of week 1:
 - Your CLAUDE.md should have grown by 20-30% (Claude adds context as it learns)
@@ -45,7 +56,7 @@ By the end of week 1:
 
 ---
 
-## Week 2: Add the Wrap
+## Week 2: Build the Full Loop
 
 **Start running /wrap at end of day.** This is the session save -- Claude updates the "Pick Up Here" section of your CLAUDE.md so that when you open a new session tomorrow, it knows exactly where you left off. It also logs what got done, what shifted, and what's next.
 
@@ -55,6 +66,12 @@ The wrap creates continuity. Without it, every session starts from scratch. With
 
 **Let Claude draft, but you post.** This is the read + draft phase. Claude produces the words, you decide what goes out. Every edit you make teaches Claude your voice.
 
+**Week 2 check-in — ask yourself:**
+- Am I running /gm AND /wrap daily? The morning + evening loop is the core habit.
+- Have I used /save for mid-session checkpoints?
+- Is Claude's writing getting closer to my voice?
+- Am I using /digest after meetings? If I had a meeting and forgot, that's a habit gap to close.
+
 By the end of week 2:
 - You have a daily rhythm: /gm in the morning, work during the day, /wrap at end of day
 - Your memory system should have 5-10 feedback files
@@ -63,20 +80,24 @@ By the end of week 2:
 
 ---
 
-## Week 3: Expand Your Reach
-
-**Add a second MCP server.** Google Calendar is the recommended second connection. This lets Claude cross-reference your schedule with your board -- "You have 3 hours of meetings today, so your realistic Today LOW is 5-8" -- and prep you for specific meetings.
-
-If Calendar doesn't apply to you, add Slack instead. Slack gives Claude visibility into team conversations and lets it draft messages.
+## Week 3: Expand and Delegate
 
 **Let Claude start creating pulses.** With approval. When Claude suggests creating a new item on your board, review the name, priority, LOW estimate, date, and group placement. Approve or adjust. This is where the "search before create" rule matters -- make sure Claude checks for existing pulses before creating new ones.
 
-**Try the /digest skill.** Record a real meeting (or copy-paste a transcript) and have Claude digest it. The output should be a summary, key decisions, action items, and suggested pulse updates. This is often the "aha moment" for new users -- the first time a 45-minute meeting gets compressed into actionable items in under a minute.
+**Make sure all MCP connections are solid.** If you only connected Monday.com on day 1, now's a good time to add the rest -- Calendar, Slack, Gmail, Drive. Each one unlocks more capability: Calendar lets Claude cross-reference your schedule with your board, Slack lets it draft messages, Gmail lets it triage email.
+
+**Lean into /meeting-prep and /digest.** These two skills compound -- prep before a meeting means better questions, digest after means action items land on the board instead of in your head. The goal by end of week 3: every meeting has prep pulled beforehand and a digest processed afterward.
+
+**Week 3 check-in — ask yourself:**
+- Is Claude creating pulses accurately? If not, what's it getting wrong?
+- Am I prepping for meetings with /meeting-prep? Which meetings am I skipping?
+- Am I digesting every meeting? Which ones fall through the cracks?
+- What's the one thing that would make this system more useful to me right now?
 
 By the end of week 3:
-- Two MCP servers connected
+- All MCP servers connected
 - Claude is creating pulses on your board (with your approval)
-- You've processed at least one meeting transcript through /digest
+- You've processed at least 3-5 meeting transcripts through /digest
 - Your CLAUDE.md should feel like it "knows you" -- reading it back should sound accurate
 
 ---
@@ -89,11 +110,12 @@ By the end of week 3:
 
 **Consider adding custom skills.** If you have a recurring workflow that Claude handles the same way every time, it might deserve its own skill file. Common candidates: weekly reporting, meeting prep for a specific meeting type, quarterly review templates, hiring interview digestion.
 
-**Evaluate honestly.** Ask yourself:
+**Week 4 check-in — evaluate honestly:**
 - Is this saving me time? Where?
 - Where is Claude strongest? (Usually: morning briefings, meeting digests, board management)
 - Where does it still struggle? (Usually: tone in external communications, complex multi-step delegation, understanding political dynamics)
 - Am I using it daily, or has it become another tool I forget about?
+- Which skills have become habits? Which ones am I not using?
 - What would make me use it more?
 
 By the end of week 4:

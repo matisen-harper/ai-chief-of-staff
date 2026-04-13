@@ -17,6 +17,32 @@
 -->
 
 
+## First Run — READ THIS FIRST
+
+<!--
+  IMPORTANT: If this is the first session with a new user, follow these steps
+  in order. Do not skip ahead to /gm or daily workflow until onboarding is done.
+  This section can be deleted after onboarding is complete.
+-->
+
+**If this is your first session with this user, follow these steps in order:**
+
+1. **Read `GETTING-STARTED.md`** in the repo root. It's the onboarding map — 7 steps from setup to first working session.
+2. **Gather existing AI context before starting the intake.** Ask the user: "Do you have any context exports from other AI tools — Claude Chat, ChatGPT, Gemini, anything? If so, paste it in or point me to the folder where you're keeping that info." If they have a folder (e.g., `claude-chat-export` on their Desktop), read all files in it before starting the intake. If they DON'T have any exports yet, don't skip this — walk them through pulling it. The full guide is at `01-prework/pull-your-context.md`, but the short version is: open each AI tool they've been using, ask it to generate a handover doc covering their role, communication style, projects, goals, corrections, and key people. Save each output to a folder and point you at it. This step saves 15-20 minutes of the intake and produces better results. Do not proceed to the intake until this is done or the user explicitly says they have no prior AI context.
+3. **Run the intake interview** at `02-intake/intake-interview.md`. This is a conversational interview that builds out the rest of this CLAUDE.md. If sections below are already populated (e.g., from a pre-built starter file), skip questions you can already answer — but still run Phases 1-3 to fill gaps, especially communication preferences, pushback style, and correction history.
+3. **Install commands and skills** from `03-templates/`. Read each `.template` file, substitute the user's actual board IDs, group IDs, and column IDs (check the board-reference skill if one was pre-built), and write the customized versions to:
+   - Commands → `~/.claude/commands/` (gm.md, wrap.md, save.md)
+   - Skills → `~/.claude/skills/` (digest, meeting-prep, people, board-reference)
+   All skills are available immediately — don't gate or drip-feed them. The user should have full access from day one.
+4. **Set up MCP connections** using `04-guides/mcp-setup.md`. Walk the user through each server interactively. Start with Monday.com (the foundation), then Calendar, Slack, Gmail, Drive — in whatever order the user prefers.
+5. **Run the first `/gm`** together. Walk the user through each step so they understand the rhythm.
+6. **Point the user to `04-guides/first-thirty-days.md`** for what to expect over the next month — weekly check-ins on which skills are becoming habits, what's clicking, what needs adjustment.
+
+After completing these steps, delete this "First Run" section — it's served its purpose.
+
+---
+
+
 ## Pick Up Here
 
 <!--
