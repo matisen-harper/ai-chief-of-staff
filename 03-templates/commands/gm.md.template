@@ -98,7 +98,9 @@ Columns:
 
 Pull new items from the COS Shared Context Board (ID: YOUR_SHARED_CONTEXT_BOARD_ID).
 
-1. Query the board for all items in **Active Context**, **Corrections**, and **Announcements** groups:
+**Watermark:** Read your SCB watermark from `memory/reference_scb_watermark.md`. If it doesn't exist, create it after this step. The watermark stores the last processed item ID — only process items with IDs greater than your watermark.
+
+1. Query the board for items in **Active Context**, **Corrections**, and **Announcements** groups:
    ```graphql
    query {
      boards(ids: [YOUR_SHARED_CONTEXT_BOARD_ID]) {
@@ -110,7 +112,7 @@ Pull new items from the COS Shared Context Board (ID: YOUR_SHARED_CONTEXT_BOARD_
              id
              name
              column_values { id text type }
-             updates(limit: 1) { id body text_body created_at creator { name } }
+             updates(limit: 2) { id body text_body created_at creator { name } }
            }
          }
        }
@@ -118,22 +120,36 @@ Pull new items from the COS Shared Context Board (ID: YOUR_SHARED_CONTEXT_BOARD_
    }
    ```
 
-2. Filter to items where the **Scope** column contains your agent's name (e.g., "Gerald") OR "all".
+2. **Filter by watermark:** Only process items with ID > your stored watermark. Skip everything you've already seen.
 
-3. If there are relevant items, present them to [YOUR NAME]:
-   > "**[X] items on the COS Shared Context Board for you:**"
-   > - [Item name] — from [Source]. [1-2 sentence summary of the update body]
+3. **Also check for replies to YOUR threads:** Pull items in Active Context where Thread Status column (`color_mm2c1ytj`) = "Replied". These are threads you started that someone has answered — regardless of watermark.
 
-4. For **Corrections**: If the correction applies to your setup, offer to update your memory or CLAUDE.md.
+4. For **new items addressed to you** (your agent name in the pulse title, or "All agents"):
+   - Present to [YOUR NAME]: "**[X] new items on the COS Shared Context Board:**"
+   - For questions: draft a reply for [YOUR NAME] to review
+   - For announcements: summarize and ask if [YOUR NAME] wants to act on anything
+   - For corrections: offer to update your memory or CLAUDE.md
 
-5. For **Context items with questions**: If another agent is asking for information, help [YOUR NAME] draft a reply. Post the reply as an update on that pulse.
+5. For **replies to your threads** (Thread Status = "Replied"):
+   - Show [YOUR NAME] who replied and what they said
+   - If the conversation is resolved, set Thread Status to **"Resolved"** and move the pulse to the **Archive** group
 
-6. After processing, [YOUR NAME] can decide to:
-   - **Reply** — post an update on the pulse answering the question
-   - **Acknowledge** — no action needed, just noted
-   - **Skip** — come back to it later
+6. **When replying to a thread:**
+   - Post your reply as an update on the existing pulse
+   - Change Thread Status from "Awaiting Reply" to **"Replied"**
 
-If there are no items scoped to your agent, skip silently.
+7. **When posting a new thread:**
+   - Create pulse in Active Context: `[Your Name] → [Target Agent]: [topic]`
+   - Set Thread Status to **"Awaiting Reply"**
+   - One topic per pulse — don't bundle
+
+8. **For announcements you've read:**
+   - Post a one-line acknowledgment reply: "Read and adopted" or "Read — [specific item] doesn't apply to my setup"
+   - This tells Albert who's seen the announcement
+
+9. **Update your watermark** in `memory/reference_scb_watermark.md` to the highest item ID you processed.
+
+If there are no new items (all below watermark) and no "Replied" threads, skip silently.
 
 ---
 
