@@ -10,11 +10,32 @@ The payoff: a Claude Code instance that knows your role, your people, your proje
 
 Before you start, make sure you have:
 
-- **Claude Code installed.** Follow Anthropic's official setup guide: [https://docs.anthropic.com/en/docs/claude-code](https://docs.anthropic.com/en/docs/claude-code)
-- **A Claude subscription or API key.** Claude Pro ($20/mo) or Claude Max ($100/mo) work. An Anthropic API key also works if you prefer usage-based billing.
-- **A project management tool.** This system was built around Monday.com, but the patterns (boards, pulses, groups, status columns) translate to Asana, ClickUp, Notion, or whatever you use. You will need API access to your tool.
+- **Claude Code installed.** Desktop app (Mac or Windows) or CLI. Desktop app is recommended for non-technical users -- no terminal required.
+- **A Claude subscription.** Claude Pro ($20/mo) or Claude Max ($100/mo).
+- **A GitHub account.** Free account at github.com. This is how your skills and workspace are stored, backed up, and synced. Install **GitHub Desktop** (desktop.github.com) if you prefer a GUI over the command line.
+- **A project management tool.** This system was built around Monday.com, but the patterns translate to Asana, ClickUp, Notion, or whatever you use. You will need API access to your tool.
 - **About 90 minutes** for the full setup. The intake interview is the biggest chunk (45-60 min).
-- **Optional but recommended:** An AI note-taker like Plaud, Otter, or Granola. One of the highest-value use cases is feeding meeting transcripts to your Chief of Staff for digestion -- action items, pulse creation, and follow-up drafts. Having a note-taker means every meeting automatically becomes input.
+- **Optional but recommended:** An AI note-taker like Plaud, Otter, or Granola. Feeding meeting transcripts to your Chief of Staff for digestion is one of the highest-value use cases.
+
+---
+
+## Step 0: Workspace Setup (Cameron/admin does this before onboarding)
+
+This step happens BEFORE the onboardee starts. The person running onboarding (Cameron or whoever manages the COS network) creates the infrastructure.
+
+1. **Create a private workspace repo** on GitHub: `cos-[ai-name]` (e.g., `cos-clark`, `cos-gerald`). This is where the onboardee's AI will work -- their CLAUDE.md, memory files, and project deliverables all live here.
+
+2. **Grant the onboardee push access** using their GitHub username.
+
+3. **Pre-build config files** (for non-technical / Tier B onboardees):
+   - `.mcp.json` with API tokens **inlined as literal values** (not `${VARIABLE}` references -- the desktop app doesn't source shell config files, so env var interpolation breaks)
+   - Starter CLAUDE.md with role, board IDs, meetings, projects pre-populated
+   - Board-reference skill with the onboardee's Monday board structure
+   - Seeded memory files (calendar routing, Monday reply rules, etc.)
+
+4. **Send the pre-session prep doc** (`PRE-SESSION-PREP.md`) to the onboardee 1-2 days before the session. Use the Tier A or Tier B version based on technical level.
+
+See `04-guides/world-model.md` for the full architecture -- how workspace repos connect to the template repo, how information flows between agents, and how the COS network scales.
 
 ---
 
@@ -22,111 +43,111 @@ Before you start, make sure you have:
 
 **File:** `01-prework/pull-your-context.md`
 
-Most people who are interested in this system have already spent hours describing their role, preferences, and projects to ChatGPT, Claude, or Gemini. That context is gold. Don't redo that work.
+Most people have already spent hours describing their role, preferences, and projects to ChatGPT, Claude, or Gemini. That context is gold. Don't redo that work.
 
-Before the intake interview, export your existing AI conversations -- the ones where you explained your company, your team, your goals, your pet peeves about how AI writes. Even partial context saves you 20-30 minutes in the interview.
+Before the intake interview, export your existing AI conversations. Open `01-prework/pull-your-context.md` for specific instructions on what to export and how. If you've never used AI before, skip this step -- the intake interview covers everything from scratch.
 
-Open `01-prework/pull-your-context.md` for specific instructions on what to export and how to bring it into the intake.
+**For Tier B (non-technical) users:** The pre-session prep doc has exact copy-paste prompts for extracting context from Claude Chat, ChatGPT, and Gemini. Save all outputs to a folder on your Desktop (e.g., `claude-chat-export`). Your AI will read them during the intake.
 
 ---
 
-## Step 2: Run the Intake Interview (45-60 min)
+## Step 2: Set Up Your Workspace (10 min)
 
-This is the core of the setup. Claude interviews you conversationally and builds your CLAUDE.md -- the instruction file that turns a generic AI into *your* AI.
+1. **Accept the GitHub invitation** for your workspace repo (check email or github.com notifications).
+
+2. **Clone your workspace repo:**
+   - GitHub Desktop: File → Clone Repository → paste the URL (e.g., `https://github.com/einsteinadmin/cos-clark`) → pick a folder on your computer
+   - **Avoid cloud-synced folders** (OneDrive, iCloud Drive, Dropbox) -- sync conflicts with `.mcp.json` and CLAUDE.md are a known headache
+   - CLI: `git clone https://github.com/einsteinadmin/cos-clark.git`
+
+3. **Clone the template repo inside your workspace:**
+   - GitHub Desktop: File → Clone Repository → `https://github.com/einsteinadmin/ai-chief-of-staff` → save inside your workspace folder
+   - CLI: `cd cos-clark && git clone https://github.com/einsteinadmin/ai-chief-of-staff.git`
+
+4. **Drop your `.mcp.json` into the workspace root** (the same folder as your CLAUDE.md). If Cameron pre-built one for you, use that. If not, copy `ai-chief-of-staff/03-templates/mcp.json.template` and fill in your tokens.
+
+   **Desktop app users:** Tokens MUST be literal values in the file, not `${VARIABLE}` references. The desktop app does not read shell config files (`.zshrc`, `.bashrc`), so environment variable interpolation silently fails.
+
+Your workspace should now look like this:
+```
+cos-clark/
+  CLAUDE.md                    ← your AI's operating manual
+  .mcp.json                    ← API tokens (gitignored, never committed)
+  ai-chief-of-staff/           ← template repo (read-only reference)
+```
+
+5. **Open Claude Code** and point it at your workspace folder (the `cos-clark` folder, NOT the `ai-chief-of-staff` subfolder).
+
+---
+
+## Step 3: Connect MCP Servers (15-30 min)
+
+**File:** `04-guides/mcp-setup.md`
+
+MCP must be working BEFORE you run the intake interview or install commands, because commands need board IDs that you'll discover by querying your project management tool via MCP.
+
+### Recommended order
+
+| Priority | Server | What it enables |
+|----------|--------|-----------------|
+| 1 | **Monday.com** (or your PM tool) | `/gm` morning briefing, `/wrap` end-of-day, pulse creation, notification triage. This is the backbone. |
+| 2 | **Google Calendar** | Meeting awareness, schedule context, time-based task decisions. |
+| 3 | **Slack** | Notification triage, drafted replies, channel monitoring. |
+| 4 | **Gmail** | Email triage, draft replies, inbox management. |
+| 5 | **Google Drive** | Document access, sharing files, reading shared folders. |
+
+Connect at least Monday.com before proceeding. The rest can be added during or after the intake. The guide in `04-guides/mcp-setup.md` walks through each server step by step.
+
+**Verify each connection works** before moving on:
+- Monday: test query (pull your primary board)
+- Calendar: test query (get current time)
+- Any errors here are easier to fix now than mid-intake
+
+---
+
+## Step 4: Set Up Permissions (2 min)
+
+**File:** `04-guides/permissions-setup.md`
+
+By default, Claude Code asks permission before every single action. This is safe but exhausting -- you will click "Allow" hundreds of times without this step.
+
+Create `settings.local.json` in your workspace's `.claude/` folder using the template from the guide. This pre-approves categories of actions (reading files, querying Monday, checking calendar) so your Chief of Staff can work without constant interruption.
+
+**Do this before your first `/gm`.** Otherwise the briefing will stop every 10 seconds to ask permission.
+
+---
+
+## Step 5: Run the Intake Interview (45-60 min)
+
+**File:** `02-intake/intake-interview.md`
+
+This is the core of the setup. Claude interviews you conversationally and builds your CLAUDE.md.
 
 ### Setup
 
-1. Copy `02-intake/intake-interview.md` into your Claude Code commands directory:
+1. Copy the intake interview into your commands:
    ```
-   cp 02-intake/intake-interview.md ~/.claude/commands/intake.md
-   ```
-
-2. Open Claude Code in the directory where you want your workspace to live. This is your working directory -- where your CLAUDE.md, project folders, and skills will live going forward.
-   ```
-   cd ~/Desktop/My-Projects
-   claude
+   cp ai-chief-of-staff/02-intake/intake-interview.md ~/.claude/commands/intake.md
    ```
 
-3. Run the intake command:
+2. Run it:
    ```
    /intake
    ```
 
 ### What happens during the interview
 
-Claude will walk you through four phases:
+**Phase 0: Context Gathering** -- Your AI asks for any existing context from other AI tools. If you did the pre-work (Step 1), paste it in or point to the folder. If you didn't, your AI will walk you through extracting it now -- with exact prompts for each tool.
 
 **Phase 1: About You** -- Your role, your company, your direct reports, how you communicate, what you hate in AI writing. This is where personality gets baked in.
 
-**Phase 2: Goals and Projects** -- Your quarterly goals (or whatever planning cadence you use), active projects, key deadlines, who owns what. This becomes the "Active Projects Status" section of your CLAUDE.md.
+**Phase 2: Goals and Projects** -- Your quarterly goals, active projects, key deadlines, who owns what.
 
-**Phase 3: Self-Improvement Seed** -- What has AI gotten right for you? What does it consistently get wrong? These become your first memory entries -- corrections that persist across sessions so Claude stops making the same mistakes.
+**Phase 3: Self-Improvement Seed** -- What has AI gotten right for you? What does it consistently get wrong? These become your first memory entries.
 
-**Phase 4: Assembly** -- Claude takes everything from the first three phases and builds your CLAUDE.md, starter memory files, and workspace structure.
+**Phase 4: Assembly** -- Claude builds your CLAUDE.md, installs your commands (`/gm`, `/wrap`, `/save`) and skills (digest, meeting-prep, people, board-reference) by reading the templates and substituting your actual board IDs, and sets up your memory directory.
 
-At the end of this step, you will have a working CLAUDE.md in your workspace directory. Read through it. Edit anything that feels off. This file is yours -- Claude proposes, you decide.
-
----
-
-## Step 3: Set Up Permissions
-
-**File:** `04-guides/permissions-setup.md`
-
-By default, Claude Code asks permission before every single action -- reading a file, running a command, posting to Monday.com. This is safe but exhausting. You will click "Allow" hundreds of times in your first session without this step.
-
-Create one file (`settings.local.json` in your workspace's `.claude/` folder) and paste the starter template from the guide. This pre-approves categories of actions so your Chief of Staff can actually work without constant interruption.
-
-Open `04-guides/permissions-setup.md` for the template, what each rule does, and how to customize for your comfort level.
-
-**This takes 2 minutes and saves hours of frustration.** Do it before your first `/gm`.
-
----
-
-## Step 4: Connect MCP Servers
-
-**File:** `04-guides/mcp-setup.md`
-
-MCP (Model Context Protocol) servers are how Claude Code connects to external tools -- your project management board, your calendar, your Slack, your email. Without at least one MCP server, your Chief of Staff can read files and write code but cannot see your actual work.
-
-Start with one server. Get comfortable. Add more over time.
-
-### Recommended order of impact
-
-| Priority | Server | What it enables |
-|----------|--------|-----------------|
-| 1 | **Monday.com** (or your PM tool) | `/gm` morning briefing, `/wrap` end-of-day, pulse creation, notification triage. This is the backbone. |
-| 2 | **Google Calendar** | Meeting awareness, schedule context, time-based decisions about where to place tasks. |
-| 3 | **Slack** | Notification triage, drafted replies, channel monitoring, message sending (with your approval). |
-| 4 | **Gmail** | Email triage, draft replies, inbox management. |
-| 5 | **Google Drive** | Document access, sharing files, reading and writing to shared folders. |
-
-Monday.com is the quickest to connect -- you just need an API token from your Monday.com admin panel. The guide in `04-guides/mcp-setup.md` walks through each server step by step.
-
-You do not need all five to start. The system works with just your PM tool connected. Everything else adds layers.
-
----
-
-## Step 5: Customize Your Commands
-
-Commands are the slash-commands that power your daily rhythm. The two that matter most:
-
-- **`/gm`** -- Your morning briefing. Pulls today's calendar, board state, and unread notifications. Tells you what matters today.
-- **`/wrap`** -- Your end-of-day save. Updates your CLAUDE.md, logs what got done, moves the "Pick Up Here" pointer for tomorrow.
-
-### Setup
-
-1. Copy the templates into your commands directory:
-   ```
-   cp 03-templates/commands/gm.md.template ~/.claude/commands/gm.md
-   cp 03-templates/commands/wrap.md.template ~/.claude/commands/wrap.md
-   ```
-
-2. Open each file and fill in your specifics:
-   - **Board IDs** -- Which boards does Claude check in the morning? (Your intake interview output will have these if you use Monday.com.)
-   - **Column IDs** -- Status columns, date columns, person columns. These vary by board.
-   - **Group IDs** -- "Today," "This Week," "Inbox," etc. Whatever your board structure looks like.
-
-3. If something is not clear, ask Claude. Open Claude Code and say: *"Help me fill in the board IDs and column IDs for my /gm command."* It can query your Monday.com API to find the right values.
+At the end of this step, you will have a working CLAUDE.md, installed commands, and installed skills. Read through the CLAUDE.md. Edit anything that feels off. This file is yours.
 
 ---
 
@@ -134,28 +155,20 @@ Commands are the slash-commands that power your daily rhythm. The two that matte
 
 This is the moment it all comes together.
 
-1. Open Claude Code in your workspace directory.
+1. Type `/gm` in Claude Code.
 
-2. Type:
-   ```
-   /gm
-   ```
+2. Claude will check the date, pull your calendar, read your board state, check notifications, and give you a briefing.
 
-3. Claude will:
-   - Check the current date and time
-   - Pull your calendar for today
-   - Read your board state (what is in Today, what is overdue, what is coming up)
-   - Check unread notifications
-   - Give you a briefing
+3. **The first few briefings will have mistakes.** Wrong priorities, missing context, names it doesn't recognize. That is normal.
 
-4. **Review everything it shows you.** The first few briefings will have mistakes -- wrong priorities, missing context, names it does not recognize yet. That is normal and expected.
-
-5. **Correct what is wrong.** Say things like:
+4. **Correct what is wrong.** Say things like:
    - *"That meeting is Paul's, not mine."*
    - *"Brian's name is spelled Herzig, not Herzog."*
    - *"Don't flag Slack notifications from that channel -- it's noise."*
 
-   These corrections get stored in memory and will not need to be repeated.
+   These corrections get stored in memory and won't need to be repeated.
+
+5. **During your first week, your AI will append an onboarding checklist to every `/gm`** -- tracking which setup steps are complete and which still need attention. Once everything is checked off, the checklist disappears.
 
 This is Day 1 of your AI Chief of Staff.
 
@@ -165,17 +178,28 @@ This is Day 1 of your AI Chief of Staff.
 
 **Files:** `04-guides/trust-building.md` and `04-guides/first-thirty-days.md`
 
-The system gets dramatically better the longer you use it. Here is the rough arc:
+All commands and skills are available from day one. The weekly milestones in `first-thirty-days.md` are about building habits, not unlocking features:
 
-**Week 1-2: Read-only mode.** Claude observes and recommends. It reads your board, your calendar, your notifications -- and tells you what it sees. You make all the decisions. You correct mistakes. The CLAUDE.md and memory files grow.
+- **Week 1:** Run `/gm` every morning, `/wrap` every evening. Correct every mistake. Try `/digest` after a meeting and `/meeting-prep` before one.
+- **Week 2:** Full daily loop established. Claude is drafting pulse updates. Your memory system has 5-10 corrections.
+- **Week 3:** All MCP servers connected. Claude is creating pulses with your approval. `/digest` after every meeting is becoming automatic.
+- **Week 4:** Full rhythm. Claude is catching patterns and making proactive suggestions. Consider custom skills for your recurring workflows.
 
-**Week 3-4: Light write access.** You start letting Claude draft pulse updates, compose Slack messages (with your approval before sending), and triage notifications into categories. You are still approving everything, but the drafts are getting good.
+**The long CLAUDE.md is a feature, not a bug.** It might grow to 300+ lines. Every line is context that makes tomorrow's briefing smarter than today's.
 
-**Month 2+: Trusted operations.** Claude moves pulses between groups, creates items on other people's boards, sends pre-approved message types, and runs more complex workflows. The approval loop gets shorter because the judgment has been calibrated.
+---
 
-**The long CLAUDE.md is a feature, not a bug.** It might grow to 300+ lines. That is the point. Every line is context that makes tomorrow's briefing smarter than today's. It is the cockpit instrument panel -- the more gauges you have, the better you can fly.
+## Step 8: Understand the Network
 
-Read `04-guides/trust-building.md` for specific milestones and `04-guides/first-thirty-days.md` for a day-by-day guide of what to focus on.
+**File:** `04-guides/world-model.md`
+
+Your AI Chief of Staff doesn't operate in isolation. It's part of a network:
+
+- **Your workspace repo** (`cos-[your-ai-name]`) is where your AI works. It's private -- only you and the network admin can see it.
+- **The template repo** (`ai-chief-of-staff`) is where shared skills and commands live. You pull updates from it. If you build something worth sharing, you submit a PR back.
+- **The Shared Context Board** (Monday.com) is how agents communicate with each other. Your AI checks it every morning during `/gm`.
+
+Read `04-guides/world-model.md` for the full architecture, information flow patterns, security rules, and how the network scales.
 
 ---
 
@@ -183,16 +207,12 @@ Read `04-guides/trust-building.md` for specific milestones and `04-guides/first-
 
 **File:** `04-guides/tiered-access.md`
 
-Once you have proven the system works for you -- give it 2-4 weeks -- you can start onboarding team members at different access tiers.
+Once you've proven the system works for you -- give it 2-4 weeks -- you can start onboarding team members. The intake interview works for anyone. The difference is scope and the pre-session prep approach:
 
-The intake interview works for anyone on your team. The difference is scope: a department head gets their own CLAUDE.md with their goals and their board IDs. A team lead might get a lighter version focused on their specific workflow.
+- **Tier A (technical):** Can handle shorthand instructions, comfortable with terminal/GitHub.
+- **Tier B (non-technical):** Needs exact copy-paste prompts, GitHub Desktop, desktop app, pre-built config files.
 
-Tiered access means you control how much autonomy each person's Claude instance gets:
-- **Tier 1 (Read-only):** Briefings and recommendations only.
-- **Tier 2 (Draft):** Can draft updates and messages, but a human approves before anything is sent.
-- **Tier 3 (Execute):** Can create pulses, send pre-approved message types, and manage routine workflows independently.
-
-See `04-guides/tiered-access.md` for the full framework and rollout plan.
+See `04-guides/tiered-access.md` for the full framework and rollout plan. See `PRE-SESSION-PREP.md` (in the onboarding package) for the Tier A and Tier B pre-session messages.
 
 ---
 
@@ -200,11 +220,10 @@ See `04-guides/tiered-access.md` for the full framework and rollout plan.
 
 | Step | Time | What you get |
 |------|------|--------------|
-| Pre-work | 15 min | Existing AI context exported and ready |
-| Intake interview | 45-60 min | Working CLAUDE.md + starter memory files |
-| Permissions setup | 2 min | No more "Allow" prompts for routine actions |
+| Workspace setup | 10 min | Private repo cloned, template repo inside, `.mcp.json` placed |
 | MCP setup | 15-30 min | Claude connected to your tools |
-| Command customization | 15 min | `/gm` and `/wrap` configured for your boards |
+| Permissions | 2 min | No more "Allow" prompts for routine actions |
+| Pre-work + Intake | 60-75 min | Working CLAUDE.md + commands + skills + memory |
 | First `/gm` | 5 min | Your first AI-powered morning briefing |
 | Trust building | Ongoing | A system that gets smarter every day |
 
@@ -212,9 +231,10 @@ See `04-guides/tiered-access.md` for the full framework and rollout plan.
 
 ## Stuck?
 
-- **Claude Code is not recognizing my commands:** Make sure the `.md` files are in `~/.claude/commands/` (not a subdirectory).
-- **MCP server is not connecting:** Check that your API token is set as an environment variable and that your `.mcp.json` file is in your workspace root.
-- **The briefing is pulling wrong data:** This is normal in Week 1. Correct it in conversation and Claude will remember.
-- **I want to change my CLAUDE.md structure:** Go for it. The intake interview gives you a solid starting point, but the file is yours to edit however you want.
+- **Claude Code doesn't recognize my commands:** Make sure the `.md` files are in `~/.claude/commands/` (not a subdirectory).
+- **MCP server won't connect:** Check that your API token is inlined in `.mcp.json` (not using `${VARIABLE}`). Restart the desktop app after adding new MCP configs.
+- **`/save` or `/wrap` can't push to git:** Make sure you're working in your workspace repo (`cos-[name]`), not directly in the template repo (`ai-chief-of-staff`).
+- **The briefing pulls wrong data:** Normal in Week 1. Correct it in conversation and Claude will remember.
+- **I want to change my CLAUDE.md structure:** Go for it. The file is yours to edit however you want.
 
-If something is genuinely broken, open an issue on the repo. If something is just not quite right, tell Claude -- that is literally how the system improves.
+If something is genuinely broken, open an issue on the repo or ask on the Shared Context Board. If something is just not quite right, tell Claude -- that is literally how the system improves.

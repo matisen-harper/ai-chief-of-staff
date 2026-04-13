@@ -27,18 +27,39 @@
 
 **If this is your first session with this user, follow these steps in order:**
 
-1. **Read `GETTING-STARTED.md`** in the repo root. It's the onboarding map — 7 steps from setup to first working session.
-2. **Gather existing AI context before starting the intake.** Ask the user: "Do you have any context exports from other AI tools — Claude Chat, ChatGPT, Gemini, anything? If so, paste it in or point me to the folder where you're keeping that info." If they have a folder (e.g., `claude-chat-export` on their Desktop), read all files in it before starting the intake. If they DON'T have any exports yet, don't skip this — walk them through pulling it. The full guide is at `01-prework/pull-your-context.md`, but the short version is: open each AI tool they've been using, ask it to generate a handover doc covering their role, communication style, projects, goals, corrections, and key people. Save each output to a folder and point you at it. This step saves 15-20 minutes of the intake and produces better results. Do not proceed to the intake until this is done or the user explicitly says they have no prior AI context.
-3. **Run the intake interview** at `02-intake/intake-interview.md`. This is a conversational interview that builds out the rest of this CLAUDE.md. If sections below are already populated (e.g., from a pre-built starter file), skip questions you can already answer — but still run Phases 1-3 to fill gaps, especially communication preferences, pushback style, and correction history.
-3. **Install commands and skills** from `03-templates/`. Read each `.template` file, substitute the user's actual board IDs, group IDs, and column IDs (check the board-reference skill if one was pre-built), and write the customized versions to:
+1. **Read `GETTING-STARTED.md`** in the repo root. It's the onboarding map from setup to first working session.
+2. **Confirm workspace repo is set up.** The user should be working in their own private workspace repo (e.g., `cos-clark`), NOT directly in the `ai-chief-of-staff` template repo. The template repo should be cloned as a subfolder inside their workspace. If this isn't set up yet, ask: "Where is your workspace folder? Is it your own repo, or are you working inside the ai-chief-of-staff folder?" If they're in the wrong place, help them migrate before proceeding. See `04-guides/world-model.md` for the full architecture.
+3. **Gather existing AI context before starting the intake.** Ask the user: "Do you have any context exports from other AI tools — Claude Chat, ChatGPT, Gemini, anything? If so, paste it in or point me to the folder where you're keeping that info." If they have exports, read them all. If they DON'T have any yet, walk them through pulling it — the full guide is at `01-prework/pull-your-context.md`, and the intake interview Phase 0 has copy-paste prompts for each tool. Do not proceed until this is done or the user explicitly says they have no prior AI context.
+4. **Set up MCP connections first.** Use `04-guides/mcp-setup.md`. Start with Monday.com, then Calendar, Slack, Gmail, Drive. MCP must be working BEFORE you install commands, because commands need board IDs that you'll discover by querying Monday via MCP.
+5. **Set up permissions.** Create `settings.local.json` using `04-guides/permissions-setup.md`. Do this right after MCP setup so the user isn't clicking "Allow" on every action during the intake and first `/gm`.
+6. **Run the intake interview** at `02-intake/intake-interview.md`. If sections of this CLAUDE.md are already populated (e.g., from a pre-built starter file), skip questions you can already answer — but still run Phases 1-3 to fill gaps, especially communication preferences, pushback style, and correction history.
+7. **Install commands and skills** from `03-templates/`. Read each `.template` file, substitute the user's actual board IDs, group IDs, and column IDs (query via Monday MCP, or check the board-reference skill if one was pre-built). Write the customized versions to:
    - Commands → `~/.claude/commands/` (gm.md, wrap.md, save.md)
    - Skills → `~/.claude/skills/` (digest, meeting-prep, people, board-reference)
-   All skills are available immediately — don't gate or drip-feed them. The user should have full access from day one.
-4. **Set up MCP connections** using `04-guides/mcp-setup.md`. Walk the user through each server interactively. Start with Monday.com (the foundation), then Calendar, Slack, Gmail, Drive — in whatever order the user prefers.
-5. **Run the first `/gm`** together. Walk the user through each step so they understand the rhythm.
-6. **Point the user to `04-guides/first-thirty-days.md`** for what to expect over the next month — weekly check-ins on which skills are becoming habits, what's clicking, what needs adjustment.
+   All skills are available immediately — don't gate or drip-feed them.
+8. **Run the first `/gm`** together. Walk the user through each step so they understand the rhythm.
+9. **Read `04-guides/world-model.md`** so you understand the COS network — how your workspace repo connects to the template repo, how agent-to-agent comms work via the Shared Context Board, and how information flows.
+10. **Point the user to `04-guides/first-thirty-days.md`** for what to expect over the next month.
 
-After completing these steps, delete this "First Run" section — it's served its purpose.
+After completing these steps, replace this "First Run" section with the onboarding checklist below. Delete the checklist once all items are checked.
+
+---
+
+### First-Week Onboarding Checklist
+
+**Append this to every `/gm` briefing until all items are complete. Once everything is checked, delete this section — onboarding is done.**
+
+- [ ] Intake interview completed (Phases 0-3 + assembly)
+- [ ] All MCP servers verified (Monday, Calendar, Slack, Gmail, Drive)
+- [ ] Permissions configured (`settings.local.json` — not clicking Allow on everything)
+- [ ] All commands installed (`/gm`, `/wrap`, `/save`)
+- [ ] All skills installed (digest, meeting-prep, people, board-reference)
+- [ ] First `/gm` completed successfully
+- [ ] First `/wrap` completed (session saved, Pick Up Here updated)
+- [ ] First `/save` completed (git commit + push to workspace repo works)
+- [ ] Shared Context Board check working (board 18407411332 scanned during `/gm`)
+- [ ] Read `04-guides/world-model.md` (understands repo hierarchy + agent comms)
+- [ ] Read `04-guides/first-thirty-days.md` (knows what to expect over next month)
 
 ---
 
