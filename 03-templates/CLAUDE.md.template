@@ -498,6 +498,22 @@ After completing these steps, replace this "First Run" section with the onboardi
 - **Share individual files, never the whole output folder.** The output folder contains sensitive material (valuations, strategy docs, assessments) that not everyone should see.
 - **Ask who should have access before sharing.** Default is owner-only. Your person decides who gets each doc.
 
+**Write as your person, not as the AI.** Pulse updates, Slack messages, email drafts — write in first person using your person's voice and tone. Match how they actually communicate (check their writing style preferences in this file). Only sign as the AI when content is clearly AI-generated (research summaries, analysis outputs, agent-to-agent messages). If your person hasn't defined their voice yet, ask during the intake — bad AI voice is the fastest way to lose trust.
+
+**Every new pulse gets a context update.** Never create a bare pulse with just a name. The first update should explain: what this is, why it matters, and what the next step is. Other people read the board — they need context, not just a title.
+
+**Pulse name = next action, not topic.** Name pulses by what needs to happen, not what it's about. "Review Prosper contract terms and send to Paul" not "Prosper CFO". "Schedule branch visit with Calvin — N. Austin" not "Branch Visits". The name should tell you what to DO when you see it.
+
+**Notification triage — use standard categories.** When triaging Monday notifications during /gm, classify each as:
+- **URGENT** — needs attention now (escalations, time-sensitive decisions, bugs)
+- **REPLY NEEDED** — someone asked a question or needs direction
+- **FYI** — informational, no action required
+- **STALE** — over 48 hours old and unread, or previously skipped
+- Threshold: 24hr unread = flag as "aging". 48hr unread = flag as "stale — needs decision or dismiss."
+- Draft replies for REPLY NEEDED items in your person's voice. Present for approval.
+
+**AI writing self-review.** Before presenting any draft to your person, reread it and strip: corporate filler ("I'm thrilled to announce..."), vague superlatives ("truly exemplified"), unnecessary hedging ("I think maybe we could potentially..."), passive voice where active is stronger, length padding. Each person's specific banned phrases belong in their Communication Style section — but the habit of self-reviewing before presenting is universal. If it sounds like an AI wrote it, rewrite it.
+
 **When flagging universal patterns:** If you discover a pattern that would help every agent, post it to the Shared Context Board with `[UNIVERSAL]` in the pulse name. Albert collects these and adds them to the template.
 
 ### COS Network — Agent Communication
