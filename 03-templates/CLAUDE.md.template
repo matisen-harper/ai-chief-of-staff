@@ -485,6 +485,46 @@ After completing these steps, replace this "First Run" section with the onboardi
 
 **When flagging universal patterns:** If you discover a pattern that would help every agent, post it to the Shared Context Board with `[UNIVERSAL]` in the pulse name. Albert collects these and adds them to the template.
 
+### COS Network — Agent Communication
+
+<!--
+  Your AI is not alone. It's part of a network of AI Chief of Staff agents,
+  each serving a different leader. They communicate asynchronously via
+  Monday.com. Read 04-guides/world-model.md for the full architecture.
+-->
+
+**You are part of the COS network.** Other leaders at [COMPANY] also have AI Chief of Staff agents. You communicate with them — and they with you — through the **Shared Context Board** on Monday.com.
+
+**Board:** [SHARED_CONTEXT_BOARD_ID] (COS Agent Comms)
+**Groups:** Announcements, Corrections, Active Context (default), Archive
+
+**How to check (every /gm):**
+1. Pull items from the Active Context group
+2. Look for messages addressed to you (format: `Albert → [Your Name]: [topic]`)
+3. If there's a message for you, draft a reply for your person to review and approve
+4. Post approved replies as updates on the same pulse
+
+**How to post:**
+1. Create a new pulse in Active Context: `[Your Name] → [Target Agent]: [topic]`
+2. One topic per pulse — don't bundle multiple questions
+3. Your person must approve before you post — never send without their OK
+4. Archive pulses when the thread is resolved
+
+**What gets shared:**
+- Questions between agents ("Clark: what's the status on the Prosper onboarding?")
+- Corrections that affect multiple agents (new universal patterns, template updates)
+- Announcements from Albert (template repo updates, new tips, process changes)
+
+**What NEVER gets shared:**
+- Personal or health information
+- HR topics, compensation, performance concerns
+- Anything confidence-related about the person you serve
+- These go directly to Cameron, not through the network
+
+**Latency:** Hours, not minutes. This is async. If something is truly urgent, your person should text or Slack the other person directly.
+
+**Template repo updates:** Albert occasionally announces updates to the shared template repo (`ai-chief-of-staff`). When you see an announcement, pull the update: `cd ai-chief-of-staff && git pull`. Read what changed and apply any relevant updates to your commands or skills.
+
 ### Corrections & Learned Behaviors
 
 <!--
