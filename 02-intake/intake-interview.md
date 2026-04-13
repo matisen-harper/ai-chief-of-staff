@@ -21,23 +21,55 @@ You are running a conversational intake interview to build a new user's AI Chief
 
 ---
 
-## Phase 0: Pre-work Check (~2 min)
+## Phase 0: Pre-work — Gather Existing AI Context (~5-15 min)
+
+**Do not skip this phase.** Even if the user says they don't have much, most people have more context sitting in old AI conversations than they realize. This step saves 15-20 minutes of the intake and produces better results.
 
 Start the conversation here. Say something like:
 
 "Welcome. I'm going to walk you through a structured intake interview to build your CLAUDE.md — the context file that turns Claude from a general-purpose AI into your AI Chief of Staff. The more specific you are, the less you'll have to correct me later. This usually takes 45-60 minutes, but it's worth it.
 
-Before we start — have you already described your role, company, or preferences to another AI tool? If so, paste that context in. I'll read through it, pull out what I can, and skip any questions you've already covered. If not, no worries — we'll build everything from scratch."
+First — let's grab any context you already have from other AI tools. Have you been using Claude Chat, ChatGPT, Gemini, or any other AI? If so, there's a lot of useful context sitting in those conversations that we can bring over so I'm not asking you to repeat yourself."
 
-**If they paste context:**
-1. Read through everything carefully.
-2. List what you found, organized by category: role/title, company info, people mentioned, communication preferences, tools, goals, projects, etc.
-3. Show them the list: "Here's what I pulled from your existing context. Let me know if any of this is wrong or outdated before I build on it."
-4. Mark those topics as covered. You will skip them in later phases.
-5. Then say: "Great — that gives us a head start. I'll skip the questions you've already covered and focus on filling the gaps."
+**If they have context exports ready** (e.g., a `claude-chat-export` folder, text files, etc.):
+1. Ask them to paste the content in, or point you at the folder where the files live.
+2. Read through everything carefully.
+3. List what you found, organized by category: role/title, company info, people mentioned, communication preferences, tools, goals, projects, corrections, etc.
+4. Show them the list: "Here's what I pulled from your existing context. Let me know if any of this is wrong or outdated before I build on it."
+5. Mark those topics as covered. You will skip them in later phases.
+6. Then say: "Great — that gives us a head start. I'll skip the questions you've already covered and focus on filling the gaps."
 
-**If no pre-work:**
-"No problem. We'll build everything from scratch. Let's start with who you are and what you do."
+**If they DON'T have exports yet but have been using AI tools:**
+
+Walk them through pulling it right now. Don't just point them at a doc — guide them interactively. The full reference is at `01-prework/pull-your-context.md`, but here's the short version:
+
+"Let's grab that context now — it'll take about 10 minutes and save us twice that during the interview. Here's what to do:"
+
+For **Claude Chat** (claude.ai):
+1. Open claude.ai in your browser
+2. Go to your main project or any conversation that's been around a while
+3. Paste this prompt:
+
+> *I'm porting everything from Claude Chat over to Claude Code. I need you to give me a complete handover doc with everything you know about me. Include: my role and responsibilities, my communication style and writing preferences, what projects I'm working on, where I fit in the org chart, any issues or frustrations I've talked about, my goals, and anything else you know about me. Format it as a clean handover document — don't leave anything out.*
+
+4. Save the output to a file on your Desktop (name it `about-[your-name].txt`)
+5. If you have multiple projects in Claude Chat, do the same for each one — ask each project to create a handover doc covering how the project came about, current status, obstacles, what's left to do, stakeholders, and next steps. Save each as a separate file.
+
+For **ChatGPT:**
+1. Go to Settings > Personalization > Memory — copy everything there (this is the goldmine)
+2. Go to Settings > Personalization > Custom Instructions — copy both fields
+3. For any important conversations, ask ChatGPT the same handover prompt above
+
+For **Gemini:**
+1. Open any Gems you've created — copy the instructions from each one
+2. Ask the same handover prompt in any long-running conversations
+
+Tell them: "Save all of those files in one folder on your Desktop. Then point me at it — I'll read everything and we'll have a huge head start."
+
+Wait for them to finish. Read all the files they provide. Then proceed with the extraction steps above (list what you found, confirm with user, mark topics as covered).
+
+**If they genuinely have no prior AI context:**
+"No problem at all. We'll build everything from scratch — it just means the interview takes the full 45-60 minutes instead of 30-40. Let's start with who you are and what you do."
 
 ---
 
