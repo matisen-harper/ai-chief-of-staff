@@ -256,15 +256,58 @@ Create a `memory/MEMORY.md` file in the same workspace with this starter structu
 ### Step 5: Monday.com check
 If the user mentioned Monday.com as a tool, ask: "You mentioned Monday.com — what's your primary board ID? I'll set up a starter reference section so Claude knows where to route work." Add a Monday.com section to the CLAUDE.md with their board ID and any other details they share.
 
-### Step 6: Wrap up
+### Step 6: Install commands and skills
+
+This step turns the templates in `03-templates/` into working commands the user can run immediately. Do not skip this — without it, the user has no `/gm`, `/wrap`, `/save`, or any skills.
+
+**Commands** (write to `~/.claude/commands/`):
+1. Read `03-templates/commands/gm.md.template`
+2. Replace all `YOUR_*` placeholders with the user's actual values:
+   - Board IDs from Step 5 (or from a pre-built board-reference skill if one exists)
+   - Group IDs — query the user's board via Monday API if connected, or ask the user
+   - Slack channel IDs — ask the user for their drop zone channel
+   - Any other placeholders visible in the template
+3. Write the customized file to `~/.claude/commands/gm.md` (drop the `.template` extension)
+4. Repeat for `wrap.md.template` and `save.md.template`
+
+**Skills** (write to `~/.claude/skills/`):
+1. Read each skill template in `03-templates/skills/`
+2. Customize with the user's board IDs, column mappings, and any user-specific context
+3. Write to `~/.claude/skills/[skill-name]/SKILL.md`
+4. Skills to install: `board-reference`, `digest`, `meeting-prep`, `people`
+
+**If a pre-built board-reference skill already exists** (e.g., from an Albert-assisted onboarding), use it as the source of truth for board IDs, group IDs, and column mappings when customizing other templates.
+
+**All skills are available immediately.** Do not gate or drip-feed access. The user should be able to run any command or invoke any skill from day one.
+
+Tell the user: "I've installed your commands — `/gm` for your morning briefing, `/wrap` for end of day, and `/save` for mid-session saves. I've also set up skills for meeting prep, digests, your org chart, and board routing. They're all live right now. Let's run your first `/gm` together so you can see the rhythm."
+
+### Step 7: MCP connections
+
+If MCP servers are not yet connected, walk the user through `04-guides/mcp-setup.md` interactively. Start with Monday.com (the foundation for most commands), then Calendar, Slack, Gmail, Drive — in whatever order the user prefers. Each connection is an interactive OAuth or token flow — guide them step by step.
+
+If MCP servers are already connected (e.g., from a pre-built `.mcp.json`), verify each one works:
+- Monday: test query (pull user's primary board)
+- Calendar: test query (get current time)
+- Slack: test query (list channels)
+- etc.
+
+Report any failures and fix them before proceeding.
+
+### Step 8: First /gm
+
+Run `/gm` with the user. Walk through each step so they understand the rhythm. If any step fails (MCP not connected, board ID wrong, etc.), fix it in real time.
+
+### Step 9: Wrap up
 Tell the user:
 
-"Your CLAUDE.md is ready at [path]. Here's what happens next:
+"Your CLAUDE.md is ready at [path], your commands and skills are installed, and your first /gm is done. Here's what to know going forward:
 
-1. **Connect your MCP servers.** If you use Monday.com, Slack, Google Calendar, or other tools, set up MCP connections so Claude can interact with them directly. Check the Getting Started guide for details.
-2. **Start using it.** Open Claude Code in your workspace directory and start a conversation. Claude will read your CLAUDE.md automatically and pick up your context.
-3. **Correct as you go.** Every time Claude gets something wrong, tell it. Those corrections get stored in your memory file and compound over time. The first week is the steepest learning curve — it gets dramatically better.
-4. **Session saves matter.** At the end of each working session, ask Claude to update the 'Pick Up Here' section. This is how context carries across conversations.
+1. **Daily rhythm:** `/gm` in the morning, `/wrap` at the end of the day. `/save` anytime you want a mid-session checkpoint. That's it — the core loop.
+2. **All your skills are live.** Run `/commands` anytime to see the full list. `/digest` after meetings, `/meeting-prep` before them. They're all yours now.
+3. **Correct as you go.** Every time I get something wrong, tell me. Those corrections get stored in your memory file and compound over time. The first week is the steepest learning curve — I get dramatically better.
+4. **Session saves matter.** At the end of each working session, run `/wrap` or `/save`. This is how context carries across conversations — without it, every session starts from zero.
+5. **Check `04-guides/first-thirty-days.md`** for what to expect over the next month — weekly check-ins to make sure skills are becoming habits and the system is clicking.
 
 The depth of your CLAUDE.md is what separates a generic AI assistant from an AI Chief of Staff. You just built the foundation — now it gets better every day."
 
