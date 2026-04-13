@@ -164,17 +164,33 @@ You should see a list of channels the bot has been invited to.
 
 This lets Claude search your inbox, read emails, and draft responses.
 
-### Steps
+### Option A: Auto-auth (recommended — simplest setup)
+
+This package handles OAuth automatically. No credentials file needed.
+
+1. Add to your `.mcp.json`:
+   ```json
+   {
+     "mcpServers": {
+       "gmail": {
+         "command": "npx",
+         "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"]
+       }
+     }
+   }
+   ```
+2. Restart Claude Code (close and reopen completely)
+3. The first time Claude tries to use Gmail, a browser window pops up. Sign in with your Google account and click Allow. That's it.
+
+**Desktop app users:** This is the only method that works reliably. The credentials-path approach (Option B) can break on Windows because path resolution differs.
+
+### Option B: Manual credentials (if auto-auth doesn't work)
 
 1. Use the same Google Cloud project you created for Calendar
 2. Go to **APIs & Services** then **Library**
 3. Search for "Gmail API" and click **Enable**
 4. You can reuse the same OAuth credentials from the Calendar setup, or create a new Desktop app credential for Gmail specifically
-5. Install the Gmail MCP server:
-   ```
-   npm install -g @anthropic/gmail-mcp
-   ```
-6. Add to your `.mcp.json`:
+5. Add to your `.mcp.json`:
    ```json
    {
      "mcpServers": {
@@ -188,7 +204,7 @@ This lets Claude search your inbox, read emails, and draft responses.
      }
    }
    ```
-7. Restart Claude Code. Similar to Calendar, a browser auth window will pop up on first use. Authorize it.
+6. Restart Claude Code. A browser auth window will pop up on first use. Authorize it.
 
 ### Test it
 
@@ -280,13 +296,31 @@ The MCP server might not have started properly. Try restarting Claude Code compl
 
 ---
 
+## Pre-built Configs for Onboarding
+
+When onboarding a new user (especially Tier B / non-technical), the admin should pre-build a `.mcp.json` with **all five servers** configured. Don't leave any out — missing connections become onboarding gaps that are harder to fix after the fact.
+
+**Checklist for every pre-built config:**
+
+- [ ] Monday.com — token inlined (not `${VARIABLE}`)
+- [ ] Google Calendar — npx with autoauth or credentials path
+- [ ] Slack — bot token and team ID inlined
+- [ ] Gmail — use the autoauth package (`@gongrzhe/server-gmail-autoauth-mcp`)
+- [ ] Google Drive — npx with autoauth or credentials path
+
+**Desktop app users (Windows or Mac):** All tokens MUST be literal values in the file. The desktop app does not source shell config files (`.zshrc`, `.bashrc`), so `${VARIABLE}` references silently resolve to empty strings. This is the #1 onboarding failure mode.
+
+**File naming:** Save pre-built configs as `[name]-mcp-ready.json` (e.g., `paul-mcp-ready.json`). Add `*-mcp-ready.json` to your workspace `.gitignore` so tokens never get committed.
+
+---
+
 ## Recommended Order
 
 Don't try to set up all five at once. Here's the progression that works best:
 
 1. **Week 1:** Monday.com (10 minutes to set up, immediate value)
-2. **Week 2:** Google Calendar (15-20 minutes, enables morning briefings)
-3. **Week 3:** Slack (15 minutes, enables notification triage)
-4. **When you're ready:** Gmail and Google Drive (20 minutes each, powerful but not essential to start)
+2. **Week 1:** Google Calendar (15-20 minutes, enables morning briefings)
+3. **Week 2:** Slack (15 minutes, enables notification triage)
+4. **Week 2:** Gmail and Google Drive (10 minutes each with autoauth)
 
 Each new connection makes the system smarter because Claude can cross-reference data. Calendar + Monday.com means Claude can prep you for meetings by pulling relevant board context. Slack + Monday.com means Claude can flag when a conversation needs a pulse created.
