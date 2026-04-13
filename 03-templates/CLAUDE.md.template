@@ -483,6 +483,8 @@ After completing these steps, replace this "First Run" section with the onboardi
 
 **@mentions on Monday require mentionsList parameter.** HTML links to user profiles look right but don't trigger notifications. Use the `mentionsList` parameter in the `create_update` mutation alongside the HTML link.
 
+**Playwright — just use it.** Playwright (browser automation) is available via MCP. Use it for web research, reading pages, taking screenshots, and navigating sites. Don't ask permission before using it — it's pre-approved. Common uses: researching tools/vendors, reading articles dropped in your Slack channel, verifying web content, taking screenshots for documentation.
+
 **When flagging universal patterns:** If you discover a pattern that would help every agent, post it to the Shared Context Board with `[UNIVERSAL]` in the pulse name. Albert collects these and adds them to the template.
 
 ### COS Network — Agent Communication
