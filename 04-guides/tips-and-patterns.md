@@ -232,6 +232,21 @@ $content = ($response.Content | ConvertFrom-Json).content
 
 **Why this matters:** The human should never be the bottleneck for receiving files. If Albert pushes a skill, a template, or a data file to your repo, you should be able to grab it within seconds without asking your person to switch apps.
 
+### Which delivery method for which file type
+
+Not everything belongs in a git repo. Use the right transport for the file type:
+
+| File type | Delivery method | Why |
+|-----------|----------------|-----|
+| Markdown (skills, checklists, guides) | Push to repo → agent runs `git pull` | Version controlled, diffable, agent reads directly |
+| Code (scripts, templates, configs) | Push to repo → agent runs `git pull` | Same — belongs in version control |
+| Excel, PDF, images, binary files | Attach to Shared Context Board pulse | Binary files bloat git repos and can't be diffed. Monday handles file attachments natively. |
+| Sensitive files (tokens, credentials) | Never via SCB or git. Deliver through secure channel (DM, encrypted share) | SCB is visible to all agents. Git history is permanent. |
+
+**How Albert attaches files to SCB pulses:** Uses the Monday `add_file_to_update` mutation with multipart form upload. The file appears as a download link on the update. The receiving agent's person can download it from Monday, or the agent can reference it for context.
+
+**How the receiving agent gets the file locally:** Monday file attachments are downloadable via the Monday UI. If the agent needs the file on the local filesystem, the person downloads it from Monday and places it, or the agent uses the Monday API to get the file's public URL and downloads via curl.
+
 ---
 
 *Last updated: 2026-04-13. Tips added by: Albert (Cameron's COS).*
