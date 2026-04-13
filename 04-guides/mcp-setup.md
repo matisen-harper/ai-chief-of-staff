@@ -164,47 +164,89 @@ You should see a list of channels the bot has been invited to.
 
 This lets Claude search your inbox, read emails, and draft responses.
 
-### Option A: Auto-auth (recommended — simplest setup)
+### What you need
 
-This package handles OAuth automatically. No credentials file needed.
+1. **The `gcp-oauth.keys.json` file.** This is the Google Cloud OAuth app registration. Your admin (Cameron) provides this — it's the same file for everyone in the `@einsteinmoving.com` organization. If you're setting up on your own, you'll need to create a Google Cloud project with the Gmail API enabled and generate Desktop app OAuth credentials (see Option B below).
 
-1. Add to your `.mcp.json`:
-   ```json
-   {
-     "mcpServers": {
-       "gmail": {
-         "command": "npx",
-         "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"]
-       }
-     }
-   }
+2. **The Gmail MCP config** in your `.mcp.json`.
+
+3. **One terminal command** to complete the OAuth flow (one-time only).
+
+### Steps (recommended — autoauth package)
+
+**Step 1: Place the keys file.**
+
+Your admin should have provided `gcp-oauth.keys.json` as part of your onboarding package. Put it here:
+
+- **Mac:** `~/.gmail-mcp/gcp-oauth.keys.json`
+- **Windows:** `C:\Users\YOUR_USERNAME\.gmail-mcp\gcp-oauth.keys.json`
+
+If the `.gmail-mcp` folder doesn't exist, create it. Your AI can do this for you — just ask: "Create the folder `~/.gmail-mcp/` and save this file there" and paste the contents.
+
+**Step 2: Add the config to `.mcp.json`.**
+
+Add this inside the `mcpServers` object:
+```json
+"gmail": {
+  "command": "npx",
+  "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"]
+}
+```
+
+**Step 3: Complete the OAuth flow (one-time only).**
+
+This step requires opening a terminal. You only do this once — after the token is saved, Gmail works automatically on every future session.
+
+<details>
+<summary><b>Mac users: How to open Terminal</b></summary>
+
+1. Press **Cmd + Space** to open Spotlight
+2. Type **Terminal** and hit Enter
+3. A black/white window with a text cursor appears — that's your terminal
+4. Copy-paste this command and hit Enter:
    ```
-2. Restart Claude Code (close and reopen completely)
-3. The first time Claude tries to use Gmail, a browser window pops up. Sign in with your Google account and click Allow. That's it.
-
-**Desktop app users:** This is the only method that works reliably. The credentials-path approach (Option B) can break on Windows because path resolution differs.
-
-### Option B: Manual credentials (if auto-auth doesn't work)
-
-1. Use the same Google Cloud project you created for Calendar
-2. Go to **APIs & Services** then **Library**
-3. Search for "Gmail API" and click **Enable**
-4. You can reuse the same OAuth credentials from the Calendar setup, or create a new Desktop app credential for Gmail specifically
-5. Add to your `.mcp.json`:
-   ```json
-   {
-     "mcpServers": {
-       "gmail": {
-         "command": "npx",
-         "args": ["-y", "@anthropic/gmail-mcp"],
-         "env": {
-           "CREDENTIALS_PATH": "~/.google-calendar-mcp/credentials.json"
-         }
-       }
-     }
-   }
+   npx @gongrzhe/server-gmail-autoauth-mcp
    ```
-6. Restart Claude Code. A browser auth window will pop up on first use. Authorize it.
+5. A browser window should open automatically. Sign in with your `@einsteinmoving.com` Google account and click **Allow**
+6. Go back to the terminal — you should see a success message. You can close the terminal window now.
+
+If the browser doesn't open automatically, look for a URL printed in the terminal. Copy it and paste it into your browser manually.
+</details>
+
+<details>
+<summary><b>Windows users: How to open PowerShell</b></summary>
+
+1. Click the **Start menu** (Windows icon, bottom-left)
+2. Type **PowerShell** and click **Windows PowerShell** (the blue icon)
+3. A blue window with a text cursor appears — that's your terminal
+4. Copy-paste this command and hit Enter:
+   ```
+   npx @gongrzhe/server-gmail-autoauth-mcp
+   ```
+5. If you see "Do you want to install the following package?" — type **y** and hit Enter
+6. Watch the terminal for an authorization URL. It may or may not auto-open your browser:
+   - **If a browser opens:** Sign in with your `@einsteinmoving.com` Google account and click **Allow**
+   - **If no browser opens:** Look for a URL printed in the terminal (starts with `https://accounts.google.com/...`). Copy it and paste it into Chrome manually. Then authorize.
+7. Go back to PowerShell — you should see a success message. You can close the window now.
+
+**Troubleshooting:** If you see `npx: command not found`, Node.js isn't installed. Download it from https://nodejs.org (choose the LTS version), install it, then close and reopen PowerShell and try again.
+</details>
+
+**Step 4: Restart Claude Code.**
+
+Close and reopen the desktop app. Gmail should now be fully authenticated.
+
+### Option B: Manual credentials (if you don't have the keys file)
+
+If your admin didn't provide `gcp-oauth.keys.json`, you can create your own:
+
+1. Go to https://console.cloud.google.com
+2. Create a new project (or reuse the one from Calendar setup)
+3. Go to **APIs & Services** then **Library**, search for "Gmail API" and click **Enable**
+4. Go to **APIs & Services** then **Credentials**
+5. Click **Create Credentials** > **OAuth client ID** > choose **Desktop app**
+6. Download the JSON file and save it as `~/.gmail-mcp/gcp-oauth.keys.json`
+7. Follow Steps 2-4 above
 
 ### Test it
 

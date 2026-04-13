@@ -81,11 +81,16 @@ print(resp.read().decode())
 
 ---
 
-### Gmail autoauth is the simplest setup
+### Gmail autoauth setup (requires keys file + one terminal command)
 
-**The problem:** The manual Gmail MCP setup requires Google Cloud Console, OAuth credentials, credential files, and path configuration. For Tier B users on Windows, the credential paths often break.
+**The problem:** Gmail MCP doesn't "just work" like Calendar or Drive. It needs a Google Cloud OAuth keys file (`gcp-oauth.keys.json`) placed in `~/.gmail-mcp/` AND a one-time terminal command to complete the OAuth flow. The browser popup doesn't always auto-open — especially on Windows.
 
-**The fix:** Use `@gongrzhe/server-gmail-autoauth-mcp` instead. No credentials file needed — it handles OAuth automatically via browser popup.
+**The fix:** Use `@gongrzhe/server-gmail-autoauth-mcp` with the shared keys file from your admin.
+
+**Setup:**
+1. Get `gcp-oauth.keys.json` from your admin (same file for everyone in the organization — it's the app registration, not a personal token)
+2. Place it at `~/.gmail-mcp/gcp-oauth.keys.json` (Mac) or `C:\Users\USERNAME\.gmail-mcp\gcp-oauth.keys.json` (Windows)
+3. Add the config to `.mcp.json`:
 
 ```json
 "gmail": {
@@ -94,7 +99,18 @@ print(resp.read().decode())
 }
 ```
 
-Restart Claude Code, browser pops up, authorize, done. Works on Mac and Windows.
+4. Open a terminal (**Terminal** on Mac, **PowerShell** on Windows) and run:
+   ```
+   npx @gongrzhe/server-gmail-autoauth-mcp
+   ```
+5. It prints an auth URL. If browser doesn't auto-open, copy the URL and paste into Chrome. Authorize with your `@einsteinmoving.com` account.
+6. Restart Claude Code. Gmail is live.
+
+**Why the terminal step exists:** The autoauth package needs to complete an interactive OAuth flow once to generate a token file. The desktop app runs MCP servers in the background where there's no way to interact with the browser redirect. Running it once in a terminal lets you complete the flow manually.
+
+**The keys file is reusable.** The Google Cloud project is set to "Internal" — any `@einsteinmoving.com` account can authorize. The keys file is the app identity, the token is the user identity. Same keys file, different tokens per person.
+
+See `04-guides/mcp-setup.md` Section 4 for the full walkthrough with Mac and Windows screenshots.
 
 ---
 

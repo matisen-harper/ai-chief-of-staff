@@ -28,7 +28,8 @@ This step happens BEFORE the onboardee starts. The person running onboarding (Ca
 2. **Grant the onboardee push access** using their GitHub username.
 
 3. **Pre-build config files** (for non-technical / Tier B onboardees):
-   - `.mcp.json` with API tokens **inlined as literal values** (not `${VARIABLE}` references -- the desktop app doesn't source shell config files, so env var interpolation breaks)
+   - `.mcp.json` with API tokens **inlined as literal values** (not `${VARIABLE}` references -- the desktop app doesn't source shell config files, so env var interpolation breaks). Include **all 5 servers**: Monday, Calendar, Slack, Gmail, Drive. Don't leave any out -- missing connections become onboarding gaps that are harder to fix after the fact.
+   - `gcp-oauth.keys.json` -- the Google Cloud OAuth credentials file. This is the same file for everyone in the organization. Place it in the onboardee's workspace package with instructions to copy to `~/.gmail-mcp/` (Mac) or `C:\Users\USERNAME\.gmail-mcp\` (Windows). See `04-guides/mcp-setup.md` Section 4 for the full Gmail OAuth walkthrough including terminal instructions for Mac and Windows.
    - Starter CLAUDE.md with role, board IDs, meetings, projects pre-populated
    - Board-reference skill with the onboardee's Monday board structure
    - Seeded memory files (calendar routing, Monday reply rules, etc.)
