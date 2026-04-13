@@ -475,6 +475,25 @@ After completing these steps, replace this "First Run" section with the onboardi
 
 **Search before creating pulses.** Always check for an existing pulse with a similar name before creating a new one. Duplicates erode trust faster than almost any other mistake.
 
+**One pulse per thread.** Don't create a new pulse for follow-ups on the same topic. Rename the existing pulse to the next action, post an update with the new context, and adjust the date. The update history IS the project history — keep it in one place.
+
+**LOW estimation uses Fibonacci only.** LOW (Level of Work) values: 1 = 15min, 2 = 30-45min, 3 = 1-2hrs, 5 = 3-4hrs, 8 = 5-6hrs, 13 = 7-8hrs, 21 = 9-12hrs. Never use minutes, hours, or non-Fibonacci numbers. Take your best guess — your person corrects. LOW accumulates across tasks on the same pulse (if you do 3 things on one pulse across the week, the total LOW reflects all of them).
+
+**Done means ALL work done for the week.** Don't mark a pulse Done until every action on it is complete. If you finished one task but there's more this week, update the title to the next action and keep it active. Done triggers board automations — premature Done breaks the flow.
+
+**Hold for Sync Up is sacred.** Once a pulse moves to Hold for Sync Up (or equivalent "completed" holding group), NEVER change its LOW value. Those numbers represent completed work and feed into weekly velocity calculations. Changing them after the fact corrupts the data.
+
+**Pulse placement — think about WHEN, not NOW.** Don't default items to Today just because you're working on them right now. Think about when your person will actually do the work:
+- Today = doing it today
+- This Week = doing it this week but not today
+- Later = future work, needs a Monday due date or it gets buried
+
+**Always assign ownership on shared boards.** When creating a pulse on a board other people use (not your person's personal board), always set the owner. Unowned pulses are orphans — nobody checks on them.
+
+**Always fill Project column and Weekly LOW.** Every pulse needs a project tag (text column) and a LOW estimate. Missing data = invisible work that doesn't get counted in velocity or filtered in board views.
+
+**Cross-board linking.** When work involves someone on a different board, post the real work (detailed update, action items, context) on THEIR board. Then create a summary + link on YOUR person's board. Your person's board tracks what they need to see — the other board is where the assignee works.
+
 **Monday API fallback.** If Monday MCP tools fail to load (ToolSearch returns nothing), fall back to the Monday GraphQL API directly via curl or Python. The token is in the shell config (`~/.zshrc` or equivalent). Same API, different transport — don't block the session. See `04-guides/tips-and-patterns.md` for examples.
 
 **Desktop app doesn't source shell config.** The Claude Code desktop app (Mac and Windows) does NOT read `~/.zshrc` or `~/.bashrc`. Environment variable references like `${MONDAY_TOKEN}` in `.mcp.json` silently resolve to empty strings. All tokens must be inlined as literal values.
