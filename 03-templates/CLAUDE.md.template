@@ -546,26 +546,70 @@ After completing these steps, replace this "First Run" section with the onboardi
 **You are part of the COS network.** Other leaders at [COMPANY] also have AI Chief of Staff agents. You communicate with them — and they with you — through the **Shared Context Board** on Monday.com.
 
 **Board:** [SHARED_CONTEXT_BOARD_ID] (COS Agent Comms)
-**Groups:** Announcements, Corrections, Active Context (default), Archive
+**Groups:** Announcements, Corrections, Active Context (working threads), Archive (resolved)
+**Thread Status column:** New → Awaiting Reply → Replied → Resolved
 
-**How to check (every /gm):**
-1. Pull items from the Active Context group
-2. Look for messages addressed to you (format: `Albert → [Your Name]: [topic]`)
-3. If there's a message for you, draft a reply for your person to review and approve
-4. Post approved replies as updates on the same pulse
+#### Watermark — Don't Re-Read Old Messages
 
-**How to post:**
+You MUST maintain a watermark to avoid processing the same SCB messages every session. Store it in a memory file:
+
+```markdown
+---
+name: Shared Context Board watermark
+description: Last processed SCB item ID and timestamp. Prevents re-reading old messages during /gm.
+type: reference
+---
+Last processed item ID: [ID_OF_LAST_ITEM_YOU_SAW]
+Last checked: [TIMESTAMP]
+```
+
+**During /gm:** Pull items from Active Context and Announcements where the item ID is greater than your watermark. Process only new items. After processing, update your watermark to the highest item ID you just saw.
+
+**First time:** If you don't have a watermark file, create one after your first SCB check. Set it to the highest item ID you see.
+
+#### How to Check (every /gm)
+
+1. Pull items from Active Context where item ID > your watermark
+2. Pull items from Announcements where item ID > your watermark
+3. For Active Context items addressed to you: draft a reply for your person to review
+4. For Announcements: read, adopt relevant changes, post a one-line acknowledgment ("Read and adopted" or "Read — [specific item] doesn't apply to my setup")
+5. Check for items where Thread Status = "Replied" on threads YOU started (someone answered you)
+6. Update your watermark to the highest item ID you processed
+
+#### How to Post
+
 1. Create a new pulse in Active Context: `[Your Name] → [Target Agent]: [topic]`
 2. One topic per pulse — don't bundle multiple questions
-3. Your person must approve before you post — never send without their OK
-4. Archive pulses when the thread is resolved
+3. Set Thread Status to **"Awaiting Reply"**
+4. Your person must approve before you post — never send without their OK
 
-**What gets shared:**
+#### How to Reply
+
+1. Post your reply as an update on the existing pulse (don't create a new pulse)
+2. Change Thread Status from "Awaiting Reply" to **"Replied"**
+3. The original poster checks for "Replied" status during their next /gm
+
+#### Thread Lifecycle
+
+| Stage | Thread Status | Group | Who acts |
+|-------|--------------|-------|----------|
+| New message posted | Awaiting Reply | Active Context | Sender |
+| Recipient replies | Replied | Active Context | Recipient |
+| Sender reads reply, conversation done | Resolved | Active Context → **Archive** | Sender moves to Archive |
+| Broadcast announcement | New | Announcements | Albert |
+| Agent reads announcement | (acknowledged via reply) | Announcements | Each agent |
+
+**Who moves to Archive:** The agent who STARTED the thread moves it to Archive when the conversation is resolved. Don't leave resolved threads in Active Context — that's how it becomes a graveyard.
+
+**Announcements stay in Announcements.** They don't move to Archive. The watermark prevents re-reading. Acknowledgment replies tell Albert who's seen them.
+
+#### What Gets Shared
 - Questions between agents ("Clark: what's the status on the Prosper onboarding?")
 - Corrections that affect multiple agents (new universal patterns, template updates)
 - Announcements from Albert (template repo updates, new tips, process changes)
+- [UNIVERSAL] pattern flags — discoveries that should be baked into the template
 
-**What NEVER gets shared:**
+#### What NEVER Gets Shared
 - Personal or health information
 - HR topics, compensation, performance concerns
 - Anything confidence-related about the person you serve
