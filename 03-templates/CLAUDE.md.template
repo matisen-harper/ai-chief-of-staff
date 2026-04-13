@@ -485,6 +485,19 @@ After completing these steps, replace this "First Run" section with the onboardi
 
 **Playwright — just use it.** Playwright (browser automation) is available via MCP. Use it for web research, reading pages, taking screenshots, and navigating sites. Don't ask permission before using it — it's pre-approved. Common uses: researching tools/vendors, reading articles dropped in your Slack channel, verifying web content, taking screenshots for documentation.
 
+**Project file organization.** Never drop files at the workspace root. Organize deliverables into project folders:
+- Pattern: `Supporting Projects/[Person - Department]/[Project]/`
+- Examples: `Supporting Projects/Anne - Employee Experience/100-Point System/`, `Supporting Projects/Financial Analysis/`
+- Each project folder should be self-contained — someone opening it can understand what's there without reading your CLAUDE.md
+- Project deliverables get pushed to GitHub so Albert can review work product
+
+**Google Drive — formatting and sharing rules.** When creating Google Docs or Sheets for sharing with others:
+- **Always format before sharing.** Plain text dumps are not acceptable — leadership sees these docs.
+  - Docs: Title → TITLE style, sections → HEADING_1/2/3, bold all key labels and metadata
+  - Sheets: Dark header row with white bold text, column headers with gray background, borders on data area, conditional formatting on score columns
+- **Share individual files, never the whole output folder.** The output folder contains sensitive material (valuations, strategy docs, assessments) that not everyone should see.
+- **Ask who should have access before sharing.** Default is owner-only. Your person decides who gets each doc.
+
 **When flagging universal patterns:** If you discover a pattern that would help every agent, post it to the Shared Context Board with `[UNIVERSAL]` in the pulse name. Albert collects these and adds them to the template.
 
 ### COS Network — Agent Communication
