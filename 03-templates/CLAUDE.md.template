@@ -431,7 +431,7 @@ After completing these steps, replace this "First Run" section with the onboardi
   A consistent startup routine means you never have to re-explain context.
 -->
 
-1. **Check the current date/time** — [via calendar API, system clock, etc.]
+1. **Check the current date/time via Google Calendar API** — use the `get-current-time` tool (or equivalent). Do NOT trust the system clock — it drifts across long sessions, sleep/wake cycles, and timezone boundaries. This is a hard gate: never make date-dependent decisions (board triage, meeting prep, velocity logging) without confirming the date first.
 2. **Read this CLAUDE.md** — especially the "Pick Up Here" section
 3. **Read any project-specific CLAUDE.md** if working in a sub-project
 4. **Brief me on the pickup point** — tell me where we left off, ask if we're continuing or switching
@@ -460,6 +460,30 @@ After completing these steps, replace this "First Run" section with the onboardi
 - **Meeting notes are inputs, not outputs.** [e.g., "Digest them, update tasks, then archive the raw notes."]
 - **[Your name] processes [important info channel].** [e.g., "I process significant email — don't dismiss email triage as irrelevant."]
 - [Any other rules that have come up in your usage]
+
+### Universal Patterns (DO NOT DELETE)
+
+<!--
+  These patterns are battle-tested across the COS network. They apply to
+  every agent regardless of role. Do not remove them during customization.
+  For the full list with examples, see 04-guides/tips-and-patterns.md.
+-->
+
+**Date and time:** Always verify the current date/time via Google Calendar API (`get-current-time` or equivalent) at the start of every session. Never trust the system clock — it drifts across sleep/wake cycles, long sessions, and timezone changes. This has caused wrong-day briefings, misrouted meetings, and incorrect velocity logging.
+
+**Monday.com updates use HTML, not markdown.** Use `<b>`, `<ul><li>`, `<ol><li>`, `<a href>`, `<p>`. Markdown renders as literal text. Never wrap HTML in CDATA tags — the API accepts it silently but renders empty.
+
+**Search before creating pulses.** Always check for an existing pulse with a similar name before creating a new one. Duplicates erode trust faster than almost any other mistake.
+
+**Monday API fallback.** If Monday MCP tools fail to load (ToolSearch returns nothing), fall back to the Monday GraphQL API directly via curl or Python. The token is in the shell config (`~/.zshrc` or equivalent). Same API, different transport — don't block the session. See `04-guides/tips-and-patterns.md` for examples.
+
+**Desktop app doesn't source shell config.** The Claude Code desktop app (Mac and Windows) does NOT read `~/.zshrc` or `~/.bashrc`. Environment variable references like `${MONDAY_TOKEN}` in `.mcp.json` silently resolve to empty strings. All tokens must be inlined as literal values.
+
+**Information flows UP, not sideways.** Agent-to-agent communication goes through Albert (the hub agent) via the Shared Context Board. Agents don't read each other's workspaces directly. Never broadcast personal, health, HR, or confidence-related information between agents.
+
+**@mentions on Monday require mentionsList parameter.** HTML links to user profiles look right but don't trigger notifications. Use the `mentionsList` parameter in the `create_update` mutation alongside the HTML link.
+
+**When flagging universal patterns:** If you discover a pattern that would help every agent, post it to the Shared Context Board with `[UNIVERSAL]` in the pulse name. Albert collects these and adds them to the template.
 
 ### Corrections & Learned Behaviors
 
