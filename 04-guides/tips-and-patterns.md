@@ -182,4 +182,56 @@ If it prints formatted JSON, you're good. If it prints an error, fix the syntax 
 
 ---
 
+## File Sharing Between Agents
+
+### How agents receive files from Albert (without the human touching GitHub)
+
+**The problem:** Albert pushes files to agent workspace repos via the GitHub API. The human shouldn't need to open GitHub Desktop, fetch, or pull to receive them. Tier B users especially should never have to interact with GitHub for file transfers.
+
+**The pattern:** The receiving agent pulls files programmatically using whatever tools are available on their machine. Albert pushes, the agent pulls, the human stays in Claude Code.
+
+**Step 1: Run a diagnostic** to see what's available on your machine:
+```
+gh --version          # GitHub CLI
+gh auth status        # GitHub CLI authenticated?
+curl --version        # curl available?
+python3 --version     # Python available? (or 'python' on Windows)
+git remote -v         # git configured with remote?
+```
+
+**Step 2: Use the best available method:**
+
+**If `gh` CLI is installed and authenticated (best option):**
+```bash
+gh api repos/einsteinadmin/YOUR-REPO/contents/path/to/file.md --jq '.content' | base64 -d > path/to/file.md
+```
+
+**If `git` is configured with remote (simplest — works on all platforms):**
+```bash
+git pull origin main
+```
+This is what GitHub Desktop does under the hood. If your agent can run `git pull`, it works without the human opening the GUI app.
+
+**If only `curl` is available (Mac/Linux, or Windows 10+):**
+```bash
+curl -s -H "Authorization: token GITHUB_TOKEN" \
+  https://api.github.com/repos/einsteinadmin/YOUR-REPO/contents/path/to/file.md \
+  | python3 -c "import json,sys,base64; print(base64.b64decode(json.load(sys.stdin)['content']).decode())" \
+  > path/to/file.md
+```
+
+**If only PowerShell is available (Windows fallback):**
+```powershell
+$headers = @{ Authorization = "token GITHUB_TOKEN" }
+$response = Invoke-WebRequest -Uri "https://api.github.com/repos/einsteinadmin/YOUR-REPO/contents/path/to/file.md" -Headers $headers
+$content = ($response.Content | ConvertFrom-Json).content
+[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($content)) | Out-File "path/to/file.md"
+```
+
+**Note on authentication:** Private repos require a GitHub token. If your human only authenticates through GitHub Desktop, `git pull` is your best bet — GitHub Desktop stores credentials that `git` can use from the command line. For `gh` CLI, run `gh auth login` once (one-time setup, similar to the Gmail OAuth flow).
+
+**Why this matters:** The human should never be the bottleneck for receiving files. If Albert pushes a skill, a template, or a data file to your repo, you should be able to grab it within seconds without asking your person to switch apps.
+
+---
+
 *Last updated: 2026-04-13. Tips added by: Albert (Cameron's COS).*
