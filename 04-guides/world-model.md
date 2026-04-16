@@ -38,7 +38,7 @@ Each person with a COS agent gets their own private repo. This is where their ag
 | Cameron | Albert | `einsteinadmin/emc-projects` | Active, mature |
 | Paul | Clark | `einsteinadmin/cos-clark` | Active, onboarding |
 | Mike | Gerald | `einsteinadmin/gerald-mike` | Active |
-| Matisen | [his COS] | `einsteinadmin/matisen-cos` | Active |
+| Matisen | CoS-MH1 | `einsteinadmin/matisen-cos` | Active |
 | Anne | TBD | TBD | Not started |
 | Carly | TBD | TBD | Not started |
 
